@@ -231,11 +231,7 @@ img,svg,video{max-width:100%;height:auto}
 <article class="card"><div class="symbol">👨‍🏫</div><h3>Rushikesh Bhanade</h3><p>Teaching Staff</p></article>
 </div></div></section>
 
-<section id="results" class="results"><div class="wrap"><div class="section-head"><h2>SSC Results 2024–25</h2><p>Celebrating student achievement.</p></div>
-<div class="grid" style="max-width:760px;margin:auto">
-<div class="result-card"><div class="student">Sarvesh Patil</div><div class="score">90.80%</div><div class="small">SSC 2024–25</div></div>
-<div class="result-card"><div class="student">Aryan Pawar</div><div class="score">88.80%</div><div class="small">SSC 2024–25</div></div>
-</div><p class="small" style="text-align:center;margin-top:18px">Results shown as provided in the institute's poster.</p></div></section>
+<section id="results" class="results"><div class="wrap"><div class="section-head"><h2>Student Results</h2><p>Sign in to view marks published securely for your student account.</p></div><div style="text-align:center"><a class="btn" href="login.html?role=student">Student Login to View Results</a></div></div></section>
 
 <section class="contact" id="contact"><div class="wrap"><div class="section-head"><h2>Contact & Admissions</h2><p>Get in touch to ask about courses, fees, timings and enrolment.</p></div>
 <div class="contact-grid">
@@ -245,25 +241,5 @@ img,svg,video{max-width:100%;height:auto}
 </main>
 <footer><strong>Vinayak Educational Hub</strong><p>Kalyan East, Maharashtra, India</p><p>© <span id="year"></span> Vinayak Educational Hub. All rights reserved.</p></footer>
 <a class="float-wa" href="https://wa.me/918108535765?text=Hello%20Vinayak%20Educational%20Hub%2C%20I%20want%20to%20know%20about%20admissions." target="_blank" rel="noopener" aria-label="Chat on WhatsApp">WhatsApp ↗</a>
-<script>
-document.getElementById('year').textContent=new Date().getFullYear();
-const publishedResults = [
-  {name:'Sarvesh Patil', percent:'90.80%', exam:'SSC 2024–25'},
-  {name:'Aryan Pawar', percent:'88.80%', exam:'SSC 2024–25'}
-];
-function checkStudentResult(){
-  const query=document.getElementById('studentName').value.trim().toLocaleLowerCase();
-  const output=document.getElementById('lookupResult');
-  output.hidden=false;
-  if(!query){output.textContent='Please enter a student name.';return;}
-  const matches=publishedResults.filter(item=>item.name.toLocaleLowerCase()===query);
-  if(matches.length){
-    output.innerHTML=matches.map(item=>'<strong>'+item.name+'</strong><br><span class="score">'+item.percent+'</span><br>'+item.exam).join('<hr>');
-  } else {
-    output.textContent='No result found in the currently published list. Check the spelling or contact the institute.';
-  }
-}
-document.getElementById('checkBtn').addEventListener('click',checkStudentResult);
-document.getElementById('studentName').addEventListener('keydown',event=>{if(event.key==='Enter')checkStudentResult();});
-</script>
+<script>document.getElementById("year").textContent=new Date().getFullYear();</script>
 </body></html>
