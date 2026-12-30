@@ -459,6 +459,14 @@ header .login-corner .staff-login{background:#fff;color:#81221e;border:1px solid
   header .login-role-menu .login-role-copy small { font-size: .72rem !important; }
 }
 
+
+/* Desktop and tablet layout for Teaching Staff; mobile keeps the swipe carousel */
+#staff .grid.staff-desktop-grid{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;align-items:stretch!important;gap:24px!important;min-height:0!important;height:auto!important;overflow:visible!important;padding:24px 8px 12px!important;touch-action:auto!important;}
+#staff .grid.staff-desktop-grid .staff-lead,#staff .grid.staff-desktop-grid .staff-member{position:relative!important;left:auto!important;top:auto!important;width:auto!important;min-width:0!important;max-width:none!important;min-height:230px!important;height:100%;margin:0!important;transform:none!important;opacity:1!important;filter:none!important;z-index:auto!important;pointer-events:auto!important;display:flex!important;visibility:visible!important;}
+#staff .grid.staff-desktop-grid .staff-carousel-hint{display:none!important;}
+@media (min-width: 600px) and (max-width: 899px){#staff .grid.staff-desktop-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:18px!important;}#staff .grid.staff-desktop-grid .staff-lead{grid-column:1/-1;}}
+@media (min-width: 900px){#staff .grid.staff-desktop-grid{max-width:1120px!important;gap:26px!important;padding:30px 8px 12px!important;}#staff .grid.staff-desktop-grid .staff-lead,#staff .grid.staff-desktop-grid .staff-member{min-height:245px!important;padding:28px!important;}}
+
 </style>
 </head>
 
@@ -544,7 +552,25 @@ header .login-corner .staff-login{background:#fff;color:#81221e;border:1px solid
 
   let active=0,startX=0,startY=0,dragging=false,paused=false,autoTimer=null,resumeTimer=null;
   const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const desktopQuery=window.matchMedia('(min-width: 900px)');
+  function setDesktopMode(){
+    const desktop=desktopQuery.matches;
+    grid.classList.toggle('staff-desktop-grid',desktop);
+    hint.hidden=desktop;
+    grid.setAttribute('aria-roledescription',desktop?'list':'carousel');
+    cards.forEach(card=>{
+      if(desktop){
+        ['position','left','top','width','minHeight','maxWidth','margin','transform','transition','opacity','filter','zIndex','pointerEvents','willChange'].forEach(prop=>card.style.removeProperty(prop.replace(/[A-Z]/g,m=>'-'+m.toLowerCase())));
+        card.classList.remove('is-active');
+        card.setAttribute('aria-hidden','false');
+        card.querySelectorAll('a,button,input,select,textarea,[tabindex]').forEach(el=>{if(el.dataset.staffTabindex!==undefined){if(el.dataset.staffTabindex==='')el.removeAttribute('tabindex');else el.setAttribute('tabindex',el.dataset.staffTabindex);delete el.dataset.staffTabindex;}});
+      }
+    });
+    if(desktop){stopAuto();grid.setAttribute('aria-label','Our Teaching Staff. All teacher cards are shown.');}
+    else{render();startAuto();}
+  }
   function render(){
+    if(desktopQuery.matches)return;
     cards.forEach((card,i)=>{
       let delta=i-active;const n=cards.length;
       if(delta>n/2)delta-=n;if(delta< -n/2)delta+=n;
@@ -562,19 +588,20 @@ header .login-corner .staff-login{background:#fff;color:#81221e;border:1px solid
   }
   function move(dir){active=(active+dir+cards.length)%cards.length;render();}
   function stopAuto(){if(autoTimer){clearInterval(autoTimer);autoTimer=null;}}
-  function startAuto(){stopAuto();if(reduced||paused||document.hidden||cards.length<2)return;autoTimer=setInterval(()=>move(1),3000);}
-  function pauseTemporarily(){paused=true;stopAuto();clearTimeout(resumeTimer);resumeTimer=setTimeout(()=>{paused=false;startAuto();},6500);}
-  grid.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'&&e.button!==0)return;startX=e.clientX;startY=e.clientY;dragging=true;pauseTemporarily();});
-  grid.addEventListener('pointerup',e=>{if(!dragging)return;dragging=false;const dx=e.clientX-startX,dy=e.clientY-startY;if(Math.abs(dx)>35&&Math.abs(dx)>Math.abs(dy)*1.15)move(dx<0?1:-1);});
+  function startAuto(){stopAuto();if(desktopQuery.matches||reduced||paused||document.hidden||cards.length<2)return;autoTimer=setInterval(()=>move(1),3000);}
+  function pauseTemporarily(){if(desktopQuery.matches)return;paused=true;stopAuto();clearTimeout(resumeTimer);resumeTimer=setTimeout(()=>{paused=false;startAuto();},6500);}
+  grid.addEventListener('pointerdown',e=>{if(desktopQuery.matches)return;if(e.pointerType==='mouse'&&e.button!==0)return;startX=e.clientX;startY=e.clientY;dragging=true;pauseTemporarily();});
+  grid.addEventListener('pointerup',e=>{if(desktopQuery.matches||!dragging)return;dragging=false;const dx=e.clientX-startX,dy=e.clientY-startY;if(Math.abs(dx)>35&&Math.abs(dx)>Math.abs(dy)*1.15)move(dx<0?1:-1);});
   grid.addEventListener('pointercancel',()=>{dragging=false;});
-  grid.addEventListener('mouseenter',()=>{paused=true;stopAuto();});
-  grid.addEventListener('mouseleave',()=>{paused=false;startAuto();});
-  grid.addEventListener('focusin',()=>{paused=true;stopAuto();});
-  grid.addEventListener('focusout',e=>{if(!grid.contains(e.relatedTarget)){paused=false;startAuto();}});
-  grid.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();move(1);pauseTemporarily();}else if(e.key==='ArrowLeft'){e.preventDefault();move(-1);pauseTemporarily();}});
+  grid.addEventListener('mouseenter',()=>{if(desktopQuery.matches)return;paused=true;stopAuto();});
+  grid.addEventListener('mouseleave',()=>{if(desktopQuery.matches)return;paused=false;startAuto();});
+  grid.addEventListener('focusin',()=>{if(desktopQuery.matches)return;paused=true;stopAuto();});
+  grid.addEventListener('focusout',e=>{if(desktopQuery.matches)return;if(!grid.contains(e.relatedTarget)){paused=false;startAuto();}});
+  grid.addEventListener('keydown',e=>{if(desktopQuery.matches)return;if(e.key==='ArrowRight'){e.preventDefault();move(1);pauseTemporarily();}else if(e.key==='ArrowLeft'){e.preventDefault();move(-1);pauseTemporarily();}});
   document.addEventListener('visibilitychange',()=>{if(document.hidden)stopAuto();else startAuto();});
-  cards.forEach((card,i)=>{card.addEventListener('click',()=>{if(i!==active){active=i;render();}pauseTemporarily();});card.setAttribute('tabindex','0');card.setAttribute('role','group');});
-  render();startAuto();
+  cards.forEach((card,i)=>{card.addEventListener('click',()=>{if(desktopQuery.matches)return;if(i!==active){active=i;render();}pauseTemporarily();});card.setAttribute('tabindex','0');card.setAttribute('role','group');});
+  if(desktopQuery.addEventListener)desktopQuery.addEventListener('change',setDesktopMode);else desktopQuery.addListener(setDesktopMode);
+  setDesktopMode();
 })();
 </script>
 
