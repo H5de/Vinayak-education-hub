@@ -223,6 +223,24 @@ section{padding:clamp(48px,7vw,78px) 20px}.section-head{margin-bottom:38px}.sect
 #results a.btn:active{transform:translateY(0)}
 @media(max-width:520px){#results a.btn{width:100%;max-width:360px;padding:16px 18px;font-size:1rem}}
 @media(prefers-reduced-motion:reduce){#results a.btn,#results a.btn span{transition:none!important}}
+
+/* Shared persistent live theme */
+.theme-toggle{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:42px;padding:9px 13px;border:1px solid var(--theme-border,#e5d8cb);border-radius:999px;background:var(--theme-button-bg,#fffaf2);color:var(--theme-button-text,#33241c);font:600 13px/1.2 inherit;cursor:pointer;white-space:nowrap;box-shadow:0 4px 14px #32170c0a;transition:background .2s ease,color .2s ease,border-color .2s ease,transform .2s ease}
+.theme-toggle:hover{transform:translateY(-1px)}.theme-toggle:focus-visible{outline:3px solid #e6b94d;outline-offset:3px}.theme-toggle .theme-icon{font-size:17px;line-height:1}
+html[data-theme="dark"]{color-scheme:dark;--theme-border:#493b36;--theme-button-bg:#2b2527;--theme-button-text:#fff2e5}
+html[data-theme="dark"] body{background:#151316!important;color:#f5eee8!important}
+html[data-theme="dark"] header,html[data-theme="dark"] .nav,html[data-theme="dark"] .head{background:#1e1a1e!important;color:#f5eee8!important;border-color:#393036!important}
+html[data-theme="dark"] .brand,html[data-theme="dark"] nav a,html[data-theme="dark"] .back{color:#f5eee8!important}
+html[data-theme="dark"] .card,html[data-theme="dark"] .hero-card,html[data-theme="dark"] .contact-box,html[data-theme="dark"] .about-panel,html[data-theme="dark"] .result-card,html[data-theme="dark"] aside,html[data-theme="dark"] .panel,html[data-theme="dark"] .welcome,html[data-theme="dark"] .stat,html[data-theme="dark"] .contact-box,html[data-theme="dark"] .lookup,html[data-theme="dark"] .staff-card{background:#211d21!important;color:#f5eee8!important;border-color:#40373c!important}
+html[data-theme="dark"] #results,html[data-theme="dark"] .about,html[data-theme="dark"] .contact,html[data-theme="dark"] section:not(.hero){background-color:#191619!important;color:#f5eee8!important}
+html[data-theme="dark"] h1,html[data-theme="dark"] h2,html[data-theme="dark"] h3,html[data-theme="dark"] p,html[data-theme="dark"] li,html[data-theme="dark"] label,html[data-theme="dark"] small,html[data-theme="dark"] .muted,html[data-theme="dark"] .section-head p{color:#f0e7e0!important}
+html[data-theme="dark"] .hero{color:#fff!important}html[data-theme="dark"] .hero .hero-card{background:#211d21!important;color:#f5eee8!important}html[data-theme="dark"] .hero .hero-card h2{color:#ffb8a8!important}html[data-theme="dark"] .hero .hero-card p,html[data-theme="dark"] .hero .hero-card li{color:#eee2da!important}
+html[data-theme="dark"] input,html[data-theme="dark"] select,html[data-theme="dark"] textarea{background:#171417!important;color:#fff!important;border-color:#50434a!important}html[data-theme="dark"] input::placeholder,html[data-theme="dark"] textarea::placeholder{color:#b8aab0!important}
+html[data-theme="dark"] .tabs{background:#30292f!important}html[data-theme="dark"] .tab:not(.active){color:#e9deda!important}html[data-theme="dark"] .google-login{background:#282328!important;color:#fff!important;border-color:#51464c!important}html[data-theme="dark"] footer{background:#100e11!important;color:#d9cbc5!important}
+html[data-theme="dark"] .symbol,html[data-theme="dark"] .pill,html[data-theme="dark"] .eyebrow{filter:brightness(.88)}
+html[data-theme="dark"] table,html[data-theme="dark"] th,html[data-theme="dark"] td{color:#f5eee8!important;border-color:#40373c!important}html[data-theme="dark"] th{background:#30272c!important}
+@media(max-width:760px){.theme-toggle{min-height:40px;padding:8px 11px}.nav .theme-toggle{font-size:12px}}
+@media(prefers-reduced-motion:reduce){.theme-toggle{transition:none!important}}
 </style>
 </head>
 
@@ -236,7 +254,7 @@ section{padding:clamp(48px,7vw,78px) 20px}.section-head{margin-bottom:38px}.sect
 
 <header><div class="nav">
 <a class="brand" href="#home"><img class="logo" src="logo.webp" alt="Vinayak Educational Hub logo"><span>VINAYAK<br>EDUCATIONAL HUB</span></a>
-<nav aria-label="Main navigation"><a href="#about">About</a><a href="#courses">Courses</a><a href="#staff">Teaching Staff</a><a href="#results">Results</a><a href="result.html">Check Result</a><a href="#contact">Contact</a></nav>
+<nav aria-label="Main navigation"><a href="#about">About</a><a href="#courses">Courses</a><a href="#staff">Teaching Staff</a><a href="#results">Results</a><a href="result.html">Check Result</a><a href="#contact">Contact</a></nav><button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false"><span class="theme-icon" aria-hidden="true">🌙</span><span>Dark mode</span></button>
 <div class="login-corner" aria-label="Login options"><a class="student-login" href="login.html?role=student">Student Login</a><a class="staff-login" href="login.html?role=staff">Staff Login</a></div>
 </div></header>
 <main>
@@ -288,4 +306,14 @@ section{padding:clamp(48px,7vw,78px) 20px}.section-head{margin-bottom:38px}.sect
 <footer><strong>Vinayak Educational Hub</strong><p>Kalyan East, Maharashtra, India</p><p>© <span id="year"></span> Vinayak Educational Hub. All rights reserved.</p></footer>
 <a class="float-wa" href="https://wa.me/918108535765?text=Hello%20Vinayak%20Educational%20Hub%2C%20I%20want%20to%20know%20about%20admissions." target="_blank" rel="noopener" aria-label="Chat on WhatsApp">WhatsApp ↗</a>
 <script>document.getElementById("year").textContent=new Date().getFullYear();</script>
+<script>
+(function(){
+  var key='veh-theme-preference';
+  function preferred(){try{var saved=localStorage.getItem(key);if(saved==='light'||saved==='dark')return saved;}catch(e){}return window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}
+  function apply(theme){document.documentElement.setAttribute('data-theme',theme);var btn=document.querySelectorAll('[data-theme-toggle]');btn.forEach(function(b){var dark=theme==='dark';b.setAttribute('aria-pressed',String(dark));b.setAttribute('aria-label',dark?'Switch to light mode':'Switch to dark mode');b.innerHTML='<span class="theme-icon" aria-hidden="true">'+(dark?'☀️':'🌙')+'</span><span>'+(dark?'Light mode':'Dark mode')+'</span>';});}
+  apply(preferred());
+  document.addEventListener('click',function(e){var b=e.target.closest('[data-theme-toggle]');if(!b)return;var next=document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark';try{localStorage.setItem(key,next);}catch(e){}apply(next);});
+  if(window.matchMedia){var mq=window.matchMedia('(prefers-color-scheme: dark)');var sync=function(){try{if(!localStorage.getItem(key))apply(mq.matches?'dark':'light');}catch(e){apply(mq.matches?'dark':'light');}};if(mq.addEventListener)mq.addEventListener('change',sync);}
+})();
+</script>
 </body></html>
