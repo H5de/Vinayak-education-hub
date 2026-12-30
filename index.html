@@ -497,7 +497,7 @@ header .login-corner .staff-login{background:#fff;color:#81221e;border:1px solid
   }
   function move(dir){active=(active+dir+cards.length)%cards.length;render();}
   function stopAuto(){if(autoTimer){clearInterval(autoTimer);autoTimer=null;}}
-  function startAuto(){stopAuto();if(reduced||paused||document.hidden||cards.length<2)return;autoTimer=setInterval(()=>move(1),3600);}
+  function startAuto(){stopAuto();if(reduced||paused||document.hidden||cards.length<2)return;autoTimer=setInterval(()=>move(1),3000);}
   function pauseTemporarily(){paused=true;stopAuto();clearTimeout(resumeTimer);resumeTimer=setTimeout(()=>{paused=false;startAuto();},6500);}
   grid.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'&&e.button!==0)return;startX=e.clientX;startY=e.clientY;dragging=true;pauseTemporarily();});
   grid.addEventListener('pointerup',e=>{if(!dragging)return;dragging=false;const dx=e.clientX-startX,dy=e.clientY-startY;if(Math.abs(dx)>35&&Math.abs(dx)>Math.abs(dy)*1.15)move(dx<0?1:-1);});
