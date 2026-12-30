@@ -373,25 +373,13 @@ header .login-corner .staff-login{background:#fff;color:#81221e;border:1px solid
 @media(prefers-reduced-motion:reduce){header nav a,header .login-corner a,.float-wa,.float-instagram{transition:none!important}}
  .admin-login{display:inline-flex;align-items:center;justify-content:center;padding:10px 16px;border:1px solid #a52a22;border-radius:999px;color:#8f211a;background:#fff;font-weight:750;text-decoration:none;transition:transform .2s,box-shadow .2s}.admin-login:hover{transform:translateY(-1px);box-shadow:0 8px 20px #8f211a18}@media(max-width:560px){.admin-login{padding:8px 11px;font-size:13px}} 
 
-/* Teaching staff deck-shuffle interaction — scoped to #staff only */
-#staff .grid{perspective:1100px;}
-#staff .staff-member,#staff .staff-lead{transform-origin:50% 85%;will-change:transform;transition:transform .48s cubic-bezier(.2,.8,.2,1),box-shadow .35s ease!important;}
-#staff .staff-member{z-index:1;}
-#staff .staff-lead{z-index:2;}
-#staff .grid:hover .staff-member:nth-of-type(2),#staff .grid:focus-within .staff-member:nth-of-type(2){transform:translate3d(-3px,-7px,0) rotate(-2deg)!important;}
-#staff .grid:hover .staff-member:nth-of-type(3),#staff .grid:focus-within .staff-member:nth-of-type(3){transform:translate3d(3px,-3px,0) rotate(1.5deg)!important;}
-#staff .grid:hover .staff-member:nth-of-type(4),#staff .grid:focus-within .staff-member:nth-of-type(4){transform:translate3d(-2px,-9px,0) rotate(-1.2deg)!important;}
-#staff .grid:hover .staff-member:nth-of-type(5),#staff .grid:focus-within .staff-member:nth-of-type(5){transform:translate3d(3px,-4px,0) rotate(1.8deg)!important;}
-#staff .grid:hover .staff-member:nth-of-type(6),#staff .grid:focus-within .staff-member:nth-of-type(6){transform:translate3d(-3px,-6px,0) rotate(-1.6deg)!important;}
-#staff .grid:hover .staff-member:nth-of-type(7),#staff .grid:focus-within .staff-member:nth-of-type(7){transform:translate3d(2px,-3px,0) rotate(1deg)!important;}
-#staff .staff-member:hover,#staff .staff-member:focus-within{z-index:5;transform:translate3d(0,-13px,0) rotate(0deg) scale(1.025)!important;box-shadow:0 28px 55px rgba(81,26,16,.18),inset 0 1px 0 #fff!important;}
-#staff .staff-lead:hover,#staff .staff-lead:focus-within{transform:translate3d(0,-5px,0) rotate(0deg)!important;}
-@media(max-width:600px){
-  #staff .grid:hover .staff-member:nth-of-type(n),#staff .grid:focus-within .staff-member:nth-of-type(n){transform:none!important;}
-  #staff .staff-member:hover,#staff .staff-member:focus-within{transform:translate3d(0,-5px,0) scale(1.015)!important;}
-}
-@media(prefers-reduced-motion:reduce){#staff .staff-member,#staff .staff-lead{transition:none!important;transform:none!important;}}
-
+/* Teaching staff shuffle-and-rearrange interaction — scoped to #staff only */
+#staff .grid{display:grid;}
+#staff .staff-member,#staff .staff-lead{transition:transform .42s cubic-bezier(.2,.8,.2,1),box-shadow .28s ease;}
+#staff .staff-member{cursor:pointer;}
+#staff .staff-member:hover,#staff .staff-member:focus-visible{box-shadow:0 18px 38px rgba(81,26,16,.13),inset 0 1px 0 #fff!important;outline:none;}
+#staff .staff-member.is-shuffling{transition:transform .42s cubic-bezier(.2,.8,.2,1);}
+@media(prefers-reduced-motion:reduce){#staff .staff-member,#staff .staff-lead{transition:none!important;}}
 </style>
 </head>
 
@@ -458,5 +446,39 @@ header .login-corner .staff-login{background:#fff;color:#81221e;border:1px solid
 <footer><strong>Vinayak Educational Hub</strong><p>Kalyan East, Maharashtra, India</p><p>© <span id="year"></span> Vinayak Educational Hub. All rights reserved.</p></footer>
 <a class="float-instagram" href="https://www.instagram.com/vinayak_education_hub/" target="_blank" rel="noopener noreferrer" aria-label="Visit Vinayak Educational Hub on Instagram"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor"/></svg>Instagram ↗</a> <a class="float-wa" href="https://wa.me/918108535765?text=Hello%20Vinayak%20Educational%20Hub%2C%20I%20want%20to%20know%20about%20admissions." target="_blank" rel="noopener" aria-label="Chat on WhatsApp">WhatsApp ↗</a>
 <script>document.getElementById("year").textContent=new Date().getFullYear();</script>
+<script>
+(function(){
+  const staffGrid=document.querySelector('#staff .grid');
+  if(!staffGrid)return;
+  let busy=false;
+  staffGrid.querySelectorAll('.staff-member').forEach(card=>{
+    card.setAttribute('tabindex','0');
+    card.setAttribute('aria-label',card.querySelector('h3')?.textContent.trim()+' — tap to shuffle staff cards');
+  });
+  function shuffleStaff(){
+    if(busy)return;
+    const cards=Array.from(staffGrid.querySelectorAll('.staff-member'));
+    if(cards.length<2)return;
+    busy=true;
+    const first=new Map(cards.map(card=>[card,card.getBoundingClientRect()]));
+    const shuffled=cards.slice();
+    for(let i=shuffled.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[shuffled[i],shuffled[j]]=[shuffled[j],shuffled[i]];}
+    if(shuffled.every((card,i)=>card===cards[i]))[shuffled[0],shuffled[1]]=[shuffled[1],shuffled[0]];
+    shuffled.forEach(card=>staffGrid.appendChild(card));
+    shuffled.forEach(card=>{
+      const last=card.getBoundingClientRect();
+      const before=first.get(card);
+      const dx=before.left-last.left,dy=before.top-last.top;
+      card.classList.add('is-shuffling');
+      card.style.transform='translate('+dx+'px,'+dy+'px)';
+      card.getBoundingClientRect();
+      card.style.transform='';
+    });
+    window.setTimeout(()=>{shuffled.forEach(card=>card.classList.remove('is-shuffling'));busy=false;},460);
+  }
+  staffGrid.addEventListener('click',event=>{if(event.target.closest('.staff-member'))shuffleStaff();});
+  staffGrid.addEventListener('keydown',event=>{if((event.key==='Enter'||event.key===' ')&&event.target.closest('.staff-member')){event.preventDefault();shuffleStaff();}});
+})();
+</script>
 
 </body></html>
