@@ -413,6 +413,28 @@ header .login-corner .staff-login{background:#fff;color:#81221e;border:1px solid
 .welcome-marquee:hover .welcome-marquee-track{animation-play-state:paused!important;}
 @media(max-width:520px){.welcome-marquee{padding:9px 0!important}.welcome-marquee span{font-size:.72rem;letter-spacing:.075em;padding-inline:1.4rem}.welcome-marquee span:after{margin-left:1.4rem}}
 @media(prefers-reduced-motion:reduce){.welcome-marquee-track{animation:none!important;transform:none!important}.welcome-marquee span:nth-child(2){display:none}}
+
+/* Accessible same-page role selector in the header */
+.login-corner{position:relative;display:flex;align-items:center;margin-left:auto;z-index:20}
+.login-menu-toggle{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:11px 17px;border:1px solid #e7b943;border-radius:12px;background:linear-gradient(135deg,#a51f29,#79131d);color:#fff;font:800 .92rem inherit;box-shadow:0 5px 15px #76151b26;cursor:pointer;transition:transform .18s ease,box-shadow .18s ease}
+.login-menu-toggle:hover,.login-menu-toggle[aria-expanded="true"]{transform:translateY(-1px);box-shadow:0 7px 20px #76151b3d}
+.login-menu-toggle:focus-visible,.login-role-option:focus-visible{outline:3px solid #e7b943;outline-offset:3px}
+.login-menu-toggle>span:first-child{font-size:1.15rem}.login-chevron{font-size:1.15rem;transition:transform .2s ease}.login-menu-toggle[aria-expanded="true"] .login-chevron{transform:rotate(180deg)}
+.login-role-menu{position:absolute;right:0;top:calc(100% + 12px);width:min(345px,calc(100vw - 28px));padding:14px;background:#fffaf2;border:1px solid #ecd9b7;border-radius:18px;box-shadow:0 18px 48px #35100e30;transform-origin:top right;animation:loginMenuIn .18s ease-out;z-index:100}
+.login-role-menu[hidden]{display:none}
+@keyframes loginMenuIn{from{opacity:0;transform:translateY(-7px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+.login-menu-heading{display:flex;flex-direction:column;gap:2px;padding:5px 8px 12px;color:#7d1720}.login-menu-heading strong{font-size:1.05rem}.login-menu-heading span{font-size:.82rem;color:#74645c}
+.login-role-option{display:flex;align-items:center;gap:11px;padding:11px 10px;margin-top:7px;border:1px solid #eadfd1;border-radius:13px;text-decoration:none!important;transition:transform .16s ease,box-shadow .16s ease,background .16s ease}
+.login-role-option:hover{transform:translateX(2px);box-shadow:0 5px 13px #54240d12}
+.login-role-option.student-login{background:#fff0dc;border-color:#f1c38d;color:#8e1b24}
+.login-role-option.staff-login{background:#f0efff;border-color:#d6d2f4;color:#253b81}
+.login-role-option.admin-login{background:#ffe9eb;border-color:#f2c0c5;color:#8e1b24}
+.login-role-icon{width:42px;height:42px;flex:0 0 42px;display:grid;place-items:center;border-radius:12px;background:#ffffffa8;font-size:1.25rem}
+.login-role-copy{display:flex;flex:1;min-width:0;flex-direction:column;gap:2px}.login-role-copy strong{font-size:.94rem}.login-role-copy small{font-size:.74rem;line-height:1.35;color:#63534f}.login-role-arrow{font-size:1.5rem;font-weight:700}
+.login-menu-foot{text-align:center;border-top:1px solid #eadcc7;margin-top:12px;padding:11px 3px 1px;color:#6c5142;font-size:.76rem}
+@media(max-width:760px){.login-corner{align-self:flex-start;margin-left:0}.login-menu-toggle{padding:9px 12px}.login-role-menu{right:0;max-width:calc(100vw - 28px)}}
+@media(prefers-reduced-motion:reduce){.login-menu-toggle,.login-chevron,.login-role-option{transition:none}.login-role-menu{animation:none}}
+
 </style>
 </head>
 
@@ -427,7 +449,15 @@ header .login-corner .staff-login{background:#fff;color:#81221e;border:1px solid
 <header><div class="nav">
 <a class="brand" href="#home"><img class="logo" src="logo.webp" alt="Vinayak Educational Hub logo"><span>VINAYAK<br>EDUCATIONAL HUB</span></a>
 <nav aria-label="Main navigation"><a href="#about">About</a><a href="#courses">Courses</a><a href="#staff">Teaching Staff</a><a href="#results">Results</a><a href="result.html">Check Result</a><a href="#contact">Contact</a></nav>
-<div class="login-corner" aria-label="Login options"><a class="student-login" href="login.html?role=student">Student Login</a><a class="staff-login" href="login.html?role=staff">Staff Login</a><a class="admin-login" href="login.html?role=admin">Admin Login</a></div>
+<div class="login-corner" id="loginMenuWrap">
+<button class="login-menu-toggle" id="loginMenuToggle" type="button" aria-expanded="false" aria-controls="loginRoleMenu"><span aria-hidden="true">♙</span> Login <span class="login-chevron" aria-hidden="true">⌄</span></button>
+<div class="login-role-menu" id="loginRoleMenu" hidden>
+<div class="login-menu-heading"><strong>Welcome back</strong><span>Choose your login type</span></div>
+<a class="login-role-option student-login" href="login.html?role=student"><span class="login-role-icon" aria-hidden="true">🎓</span><span class="login-role-copy"><strong>Student Login</strong><small>Classes and learning resources</small></span><span class="login-role-arrow" aria-hidden="true">›</span></a>
+<a class="login-role-option staff-login" href="login.html?role=staff"><span class="login-role-icon" aria-hidden="true">📚</span><span class="login-role-copy"><strong>Staff Login</strong><small>Teaching and staff tools</small></span><span class="login-role-arrow" aria-hidden="true">›</span></a>
+<a class="login-role-option admin-login" href="login.html?role=admin"><span class="login-role-icon" aria-hidden="true">🛡️</span><span class="login-role-copy"><strong>Admin Login</strong><small>Authorized administration</small></span><span class="login-role-arrow" aria-hidden="true">›</span></a>
+<div class="login-menu-foot">🔒 Secure role-based access</div>
+</div></div>
 </div></header>
 <main>
 <section class="hero" id="home"><div class="hero-inner">
@@ -524,4 +554,17 @@ header .login-corner .staff-login{background:#fff;color:#81221e;border:1px solid
 })();
 </script>
 
+<script>
+(function(){
+ const wrap=document.getElementById('loginMenuWrap');
+ const toggle=document.getElementById('loginMenuToggle');
+ const menu=document.getElementById('loginRoleMenu');
+ if(!wrap||!toggle||!menu)return;
+ function setOpen(open){toggle.setAttribute('aria-expanded',String(open));menu.hidden=!open;}
+ toggle.addEventListener('click',function(){setOpen(toggle.getAttribute('aria-expanded')!=='true');});
+ document.addEventListener('click',function(event){if(!wrap.contains(event.target))setOpen(false);});
+ document.addEventListener('keydown',function(event){if(event.key==='Escape'&&!menu.hidden){setOpen(false);toggle.focus();}});
+ menu.addEventListener('click',function(event){if(event.target.closest('a'))setOpen(false);});
+})();
+</script>
 </body></html>
