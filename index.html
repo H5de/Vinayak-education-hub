@@ -484,6 +484,31 @@ header .login-corner .staff-login{background:#fff;color:#81221e;border:1px solid
   header .login-menu-toggle { padding:9px 9px !important; font-size:.8rem !important; gap:5px !important; }
 }
 
+
+/* Desktop-only polish for the Login control and header alignment */
+@media (min-width: 761px) {
+  header .nav { display:grid !important; grid-template-columns:max-content minmax(0,1fr) max-content !important; align-items:center !important; gap:clamp(16px,2vw,30px) !important; max-width:1240px !important; padding:16px 26px !important; flex-wrap:nowrap !important; }
+  header .brand { grid-column:1; min-width:0; white-space:nowrap; }
+  header nav { grid-column:2; display:flex !important; justify-content:center !important; align-items:center !important; flex-wrap:wrap !important; gap:4px !important; min-width:0; width:auto !important; padding:0 !important; border:0 !important; background:transparent !important; box-shadow:none !important; overflow:visible !important; mask-image:none !important; }
+  header nav a { padding:10px 11px !important; font-size:clamp(.78rem,.8vw,.9rem) !important; border-radius:999px !important; }
+  header .login-corner { grid-column:3; display:flex !important; align-items:center !important; justify-self:end !important; position:relative !important; width:auto !important; margin:0 !important; z-index:100 !important; }
+  header .login-menu-toggle { display:inline-flex !important; align-items:center !important; justify-content:center !important; gap:9px !important; min-height:46px !important; padding:11px 18px !important; border:1px solid #e8c36d !important; border-radius:999px !important; background:linear-gradient(135deg,#a82029,#78141d) !important; color:#fff !important; font-family:inherit !important; font-size:.92rem !important; font-weight:800 !important; letter-spacing:.01em !important; white-space:nowrap !important; box-shadow:0 7px 18px #801b2226 !important; cursor:pointer !important; transition:transform .2s ease,box-shadow .2s ease,background .2s ease !important; }
+  header .login-menu-toggle:hover, header .login-menu-toggle[aria-expanded="true"] { transform:translateY(-1px) !important; box-shadow:0 10px 24px #801b2238 !important; }
+  header .login-menu-toggle:focus-visible { outline:3px solid #e8c36d !important; outline-offset:3px !important; }
+  header .login-role-menu { position:absolute !important; top:calc(100% + 12px) !important; right:0 !important; left:auto !important; width:350px !important; max-width:min(350px,calc(100vw - 40px)) !important; max-height:min(70vh,520px) !important; overflow-y:auto !important; padding:16px !important; border:1px solid #ead6bd !important; border-radius:20px !important; background:#fffaf2 !important; box-shadow:0 22px 55px #35100e30 !important; z-index:9999 !important; box-sizing:border-box !important; }
+  header .login-role-menu .login-role-option { width:100% !important; min-width:0 !important; box-sizing:border-box !important; margin:8px 0 0 !important; padding:12px !important; border-radius:14px !important; }
+}
+@media (min-width: 761px) and (max-width: 1050px) {
+  header .nav { gap:12px !important; padding-inline:18px !important; }
+  header .brand { font-size:.88rem !important; gap:8px !important; }
+  header .logo { width:46px !important; height:46px !important; flex-basis:46px !important; }
+  header nav a { padding:9px 8px !important; font-size:.76rem !important; }
+  header .login-menu-toggle { padding:10px 13px !important; font-size:.84rem !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  header .login-menu-toggle { transition:none !important; }
+}
+
 </style>
 </head>
 
