@@ -476,6 +476,7 @@ header .login-corner .staff-login{background:#fff;color:#81221e;border:1px solid
   const cards=Array.from(grid.querySelectorAll('.staff-lead,.staff-member'));
   if(!cards.length)return;
   grid.setAttribute('role','region');grid.setAttribute('aria-roledescription','carousel');grid.setAttribute('aria-label','Teaching staff carousel. Swipe horizontally to view each teacher.');
+  const hint=document.createElement('div');hint.className='staff-carousel-hint';hint.textContent='Meet Our Teaching Staff';grid.appendChild(hint);
 
   let active=0,startX=0,startY=0,dragging=false,paused=false,autoTimer=null,resumeTimer=null;
   const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
