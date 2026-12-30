@@ -371,7 +371,28 @@ header .login-corner .staff-login{background:#fff;color:#81221e;border:1px solid
 .float-instagram svg{width:19px;height:19px;display:block;flex:0 0 auto}
 @media(max-width:600px){.float-wa{right:12px;bottom:12px;min-height:43px;padding:11px 15px;font-size:.83rem}.float-instagram{right:12px;bottom:65px;min-height:42px;padding:10px 14px;font-size:.82rem}}
 @media(prefers-reduced-motion:reduce){header nav a,header .login-corner a,.float-wa,.float-instagram{transition:none!important}}
- .admin-login{display:inline-flex;align-items:center;justify-content:center;padding:10px 16px;border:1px solid #a52a22;border-radius:999px;color:#8f211a;background:#fff;font-weight:750;text-decoration:none;transition:transform .2s,box-shadow .2s}.admin-login:hover{transform:translateY(-1px);box-shadow:0 8px 20px #8f211a18}@media(max-width:560px){.admin-login{padding:8px 11px;font-size:13px}} </style>
+ .admin-login{display:inline-flex;align-items:center;justify-content:center;padding:10px 16px;border:1px solid #a52a22;border-radius:999px;color:#8f211a;background:#fff;font-weight:750;text-decoration:none;transition:transform .2s,box-shadow .2s}.admin-login:hover{transform:translateY(-1px);box-shadow:0 8px 20px #8f211a18}@media(max-width:560px){.admin-login{padding:8px 11px;font-size:13px}} 
+
+/* Teaching staff deck-shuffle interaction — scoped to #staff only */
+#staff .grid{perspective:1100px;}
+#staff .staff-member,#staff .staff-lead{transform-origin:50% 85%;will-change:transform;transition:transform .48s cubic-bezier(.2,.8,.2,1),box-shadow .35s ease!important;}
+#staff .staff-member{z-index:1;}
+#staff .staff-lead{z-index:2;}
+#staff .grid:hover .staff-member:nth-of-type(2),#staff .grid:focus-within .staff-member:nth-of-type(2){transform:translate3d(-3px,-7px,0) rotate(-2deg)!important;}
+#staff .grid:hover .staff-member:nth-of-type(3),#staff .grid:focus-within .staff-member:nth-of-type(3){transform:translate3d(3px,-3px,0) rotate(1.5deg)!important;}
+#staff .grid:hover .staff-member:nth-of-type(4),#staff .grid:focus-within .staff-member:nth-of-type(4){transform:translate3d(-2px,-9px,0) rotate(-1.2deg)!important;}
+#staff .grid:hover .staff-member:nth-of-type(5),#staff .grid:focus-within .staff-member:nth-of-type(5){transform:translate3d(3px,-4px,0) rotate(1.8deg)!important;}
+#staff .grid:hover .staff-member:nth-of-type(6),#staff .grid:focus-within .staff-member:nth-of-type(6){transform:translate3d(-3px,-6px,0) rotate(-1.6deg)!important;}
+#staff .grid:hover .staff-member:nth-of-type(7),#staff .grid:focus-within .staff-member:nth-of-type(7){transform:translate3d(2px,-3px,0) rotate(1deg)!important;}
+#staff .staff-member:hover,#staff .staff-member:focus-within{z-index:5;transform:translate3d(0,-13px,0) rotate(0deg) scale(1.025)!important;box-shadow:0 28px 55px rgba(81,26,16,.18),inset 0 1px 0 #fff!important;}
+#staff .staff-lead:hover,#staff .staff-lead:focus-within{transform:translate3d(0,-5px,0) rotate(0deg)!important;}
+@media(max-width:600px){
+  #staff .grid:hover .staff-member:nth-of-type(n),#staff .grid:focus-within .staff-member:nth-of-type(n){transform:none!important;}
+  #staff .staff-member:hover,#staff .staff-member:focus-within{transform:translate3d(0,-5px,0) scale(1.015)!important;}
+}
+@media(prefers-reduced-motion:reduce){#staff .staff-member,#staff .staff-lead{transition:none!important;transform:none!important;}}
+
+</style>
 </head>
 
 <body>
