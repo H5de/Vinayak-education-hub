@@ -552,7 +552,7 @@ header .login-corner .staff-login{background:#fff;color:#81221e;border:1px solid
 
   let active=0,startX=0,startY=0,dragging=false,paused=false,autoTimer=null,resumeTimer=null;
   const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const desktopQuery=window.matchMedia('(min-width: 900px)');
+  const desktopQuery=window.matchMedia('(min-width: 600px)');
   function setDesktopMode(){
     const desktop=desktopQuery.matches;
     grid.classList.toggle('staff-desktop-grid',desktop);
