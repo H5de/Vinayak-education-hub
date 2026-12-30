@@ -467,6 +467,23 @@ header .login-corner .staff-login{background:#fff;color:#81221e;border:1px solid
 @media (min-width: 600px) and (max-width: 899px){#staff .grid.staff-desktop-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:18px!important;}#staff .grid.staff-desktop-grid .staff-lead{grid-column:1/-1;}}
 @media (min-width: 900px){#staff .grid.staff-desktop-grid{max-width:1120px!important;gap:26px!important;padding:30px 8px 12px!important;}#staff .grid.staff-desktop-grid .staff-lead,#staff .grid.staff-desktop-grid .staff-member{min-height:245px!important;padding:28px!important;}}
 
+
+/* Mobile header: keep branding on the left and Login on the right */
+@media (max-width: 600px) {
+  header .nav { display:grid !important; grid-template-columns:minmax(0,1fr) auto !important; align-items:center !important; column-gap:10px !important; row-gap:10px !important; }
+  header .brand { grid-column:1 !important; grid-row:1 !important; min-width:0 !important; width:auto !important; }
+  header .login-corner { grid-column:2 !important; grid-row:1 !important; display:block !important; width:auto !important; max-width:none !important; margin:0 !important; align-self:center !important; }
+  header .login-menu-toggle { width:auto !important; min-width:0 !important; min-height:44px !important; padding:10px 12px !important; white-space:nowrap !important; font-size:.88rem !important; }
+  header .login-role-menu { left:auto !important; right:0 !important; top:calc(100% + 9px) !important; width:min(340px,calc(100vw - 28px)) !important; max-width:calc(100vw - 28px) !important; }
+  header nav { grid-column:1/-1 !important; grid-row:2 !important; width:100% !important; }
+}
+@media (max-width: 370px) {
+  header .nav { column-gap:6px !important; padding-left:10px !important; padding-right:10px !important; }
+  header .brand { font-size:.82rem !important; gap:6px !important; }
+  header .brand .logo { width:36px !important; height:36px !important; flex-basis:36px !important; }
+  header .login-menu-toggle { padding:9px 9px !important; font-size:.8rem !important; gap:5px !important; }
+}
+
 </style>
 </head>
 
