@@ -435,6 +435,30 @@ header .login-corner .staff-login{background:#fff;color:#81221e;border:1px solid
 @media(max-width:760px){.login-corner{align-self:flex-start;margin-left:0}.login-menu-toggle{padding:9px 12px}.login-role-menu{right:0;max-width:calc(100vw - 28px)}}
 @media(prefers-reduced-motion:reduce){.login-menu-toggle,.login-chevron,.login-role-option{transition:none}.login-role-menu{animation:none}}
 
+
+/* Android/mobile-only login dropdown layout fix */
+@media (max-width: 760px) {
+  header .login-corner { position: relative !important; width: 100%; max-width: 100%; box-sizing: border-box; }
+  header .login-menu-toggle { min-height: 48px; touch-action: manipulation; }
+  header .login-role-menu { position: absolute !important; left: 0 !important; right: auto !important; top: calc(100% + 10px) !important; width: min(360px, calc(100vw - 36px)) !important; max-width: calc(100vw - 36px) !important; max-height: min(62dvh, 440px); overflow-y: auto; overflow-x: hidden; box-sizing: border-box; padding: 12px !important; border-radius: 18px !important; z-index: 999 !important; }
+  header .login-role-menu .login-role-option { position: relative !important; display: flex !important; flex: 0 0 auto !important; width: 100% !important; min-width: 0 !important; max-width: 100% !important; box-sizing: border-box !important; margin: 8px 0 0 !important; padding: 10px !important; border-radius: 13px !important; transform: none !important; white-space: normal !important; overflow: hidden !important; text-decoration: none !important; }
+  header .login-role-menu .login-role-option.student-login { background: #fff0dc !important; border: 1px solid #e9c18f !important; color: #65151b !important; }
+  header .login-role-menu .login-role-option.staff-login { background: #eef1ff !important; border: 1px solid #cbd5f5 !important; color: #23366f !important; }
+  header .login-role-menu .login-role-option.admin-login { background: #ffedef !important; border: 1px solid #efc0c6 !important; color: #65151b !important; }
+  header .login-role-menu .login-role-copy { flex: 1 1 auto !important; min-width: 0 !important; overflow-wrap: anywhere; }
+  header .login-role-menu .login-role-copy strong { display: block; color: inherit !important; font-size: .94rem !important; line-height: 1.3; }
+  header .login-role-menu .login-role-copy small { display: block; color: #574743 !important; font-size: .76rem !important; line-height: 1.35; white-space: normal !important; }
+  header .login-role-menu .login-role-icon { flex: 0 0 40px !important; width: 40px !important; height: 40px !important; }
+  header .login-role-menu .login-role-arrow { flex: 0 0 auto; color: inherit !important; }
+  header .login-menu-heading strong { color: #7d1720 !important; }
+  header .login-menu-heading span, header .login-menu-foot { color: #66544d !important; }
+}
+@media (max-width: 390px) {
+  header .login-role-menu { width: calc(100vw - 30px) !important; max-width: calc(100vw - 30px) !important; padding: 10px !important; }
+  header .login-role-menu .login-role-option { gap: 8px !important; padding: 9px !important; }
+  header .login-role-menu .login-role-copy small { font-size: .72rem !important; }
+}
+
 </style>
 </head>
 
