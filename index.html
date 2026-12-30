@@ -224,24 +224,6 @@ section{padding:clamp(48px,7vw,78px) 20px}.section-head{margin-bottom:38px}.sect
 @media(max-width:520px){#results a.btn{width:100%;max-width:360px;padding:16px 18px;font-size:1rem}}
 @media(prefers-reduced-motion:reduce){#results a.btn,#results a.btn span{transition:none!important}}
 
-/* Shared persistent live theme */
-.theme-toggle{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:42px;padding:9px 13px;border:1px solid var(--theme-border,#e5d8cb);border-radius:999px;background:var(--theme-button-bg,#fffaf2);color:var(--theme-button-text,#33241c);font-family:inherit;font-size:13px;font-weight:600;line-height:1.2;cursor:pointer;white-space:nowrap;box-shadow:0 4px 14px #32170c0a;transition:background .2s ease,color .2s ease,border-color .2s ease,transform .2s ease}
-.theme-toggle:hover{transform:translateY(-1px)}.theme-toggle:focus-visible{outline:3px solid #e6b94d;outline-offset:3px}.theme-toggle .theme-icon{font-size:17px;line-height:1}
-html[data-theme="dark"]{color-scheme:dark;--theme-border:#493b36;--theme-button-bg:#2b2527;--theme-button-text:#fff2e5}
-html[data-theme="dark"] body{background:#151316!important;color:#f5eee8!important}
-html[data-theme="dark"] header,html[data-theme="dark"] .nav,html[data-theme="dark"] .head{background:#1e1a1e!important;color:#f5eee8!important;border-color:#393036!important}
-html[data-theme="dark"] .brand,html[data-theme="dark"] nav a,html[data-theme="dark"] .back{color:#f5eee8!important}
-html[data-theme="dark"] .card,html[data-theme="dark"] .hero-card,html[data-theme="dark"] .contact-box,html[data-theme="dark"] .about-panel,html[data-theme="dark"] .result-card,html[data-theme="dark"] aside,html[data-theme="dark"] .panel,html[data-theme="dark"] .welcome,html[data-theme="dark"] .stat,html[data-theme="dark"] .contact-box,html[data-theme="dark"] .lookup,html[data-theme="dark"] .staff-card{background:#211d21!important;color:#f5eee8!important;border-color:#40373c!important}
-html[data-theme="dark"] #results,html[data-theme="dark"] .about,html[data-theme="dark"] .contact,html[data-theme="dark"] section:not(.hero){background-color:#191619!important;color:#f5eee8!important}
-html[data-theme="dark"] h1,html[data-theme="dark"] h2,html[data-theme="dark"] h3,html[data-theme="dark"] p,html[data-theme="dark"] li,html[data-theme="dark"] label,html[data-theme="dark"] small,html[data-theme="dark"] .muted,html[data-theme="dark"] .section-head p{color:#f0e7e0!important}
-html[data-theme="dark"] .hero{color:#fff!important}html[data-theme="dark"] .hero .hero-card{background:#211d21!important;color:#f5eee8!important}html[data-theme="dark"] .hero .hero-card h2{color:#ffb8a8!important}html[data-theme="dark"] .hero .hero-card p,html[data-theme="dark"] .hero .hero-card li{color:#eee2da!important}
-html[data-theme="dark"] input,html[data-theme="dark"] select,html[data-theme="dark"] textarea{background:#171417!important;color:#fff!important;border-color:#50434a!important}html[data-theme="dark"] input::placeholder,html[data-theme="dark"] textarea::placeholder{color:#b8aab0!important}
-html[data-theme="dark"] .tabs{background:#30292f!important}html[data-theme="dark"] .tab:not(.active){color:#e9deda!important}html[data-theme="dark"] .google-login{background:#282328!important;color:#fff!important;border-color:#51464c!important}html[data-theme="dark"] footer{background:#100e11!important;color:#d9cbc5!important}
-html[data-theme="dark"] .symbol,html[data-theme="dark"] .pill,html[data-theme="dark"] .eyebrow{filter:brightness(.88)}
-html[data-theme="dark"] table,html[data-theme="dark"] th,html[data-theme="dark"] td{color:#f5eee8!important;border-color:#40373c!important}html[data-theme="dark"] th{background:#30272c!important}
-@media(max-width:760px){.theme-toggle{min-height:40px;padding:8px 11px}.nav .theme-toggle{font-size:12px}}
-@media(prefers-reduced-motion:reduce){.theme-toggle{transition:none!important}}
-
 /* Cinematic light-only theme: vivid crimson, warm white, editorial motion */
 html{color-scheme:light;scroll-behavior:smooth}body{background:#fffdfb;color:#241d1b}
 header{background:rgba(255,253,251,.91)!important;backdrop-filter:blur(18px);border-bottom:1px solid #f0e5df;box-shadow:0 6px 28px #42100c08}
@@ -257,6 +239,21 @@ section{scroll-margin-top:80px}.section-head h2{letter-spacing:-.055em}.card,.st
 @keyframes vehCinemaGlow{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}@keyframes vehLightSweep{0%,24%{background-position:140% 0}68%,100%{background-position:-140% 0}}@keyframes vehMarquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 @media(max-width:760px){.hero{background-size:260% 260%!important}.hero:before{width:100vw;right:-40%;top:-20%}.card:hover,.staff-card:hover,.result-card:hover{transform:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hero,.hero:after,.welcome-marquee-track{animation:none!important}.card,.staff-card,.result-card{transition:none!important}}
+
+/* Premium bright light polish */
+:root{--veh-red:#a51d20;--veh-red-dark:#641012;--veh-coral:#e44a32;--veh-gold:#ffd36a;--veh-cream:#fff8f1;--veh-ink:#251b19}
+body{background:#fffaf6!important;color:var(--veh-ink)}
+.topbar,.top{background:linear-gradient(105deg,#3d090b,#9c171b 42%,#e0472d 78%,#7c1014)!important;background-size:240% 100%!important;animation:vehCinemaGlow 16s ease-in-out infinite;color:#fff!important}
+.hero{box-shadow:inset 0 -1px #ffffff15}.hero .eyebrow{box-shadow:0 8px 24px #26070720}.hero h1{max-width:850px}.hero .btn-gold{border:1px solid #fff0bd!important}.hero .btn-outline{border:1.5px solid #ffffffa8!important}
+.section-head{max-width:780px}.section-head h2{color:#711418!important}.section-head p{color:#655752!important}
+#courses{background:linear-gradient(180deg,#fffaf6,#fff3ed 52%,#fffaf7)!important;position:relative;isolation:isolate}#courses:before{content:"";position:absolute;z-index:-1;inset:0;background:radial-gradient(ellipse at 5% 10%,#ffd8c933,transparent 30%),radial-gradient(ellipse at 95% 90%,#ffcf9c2b,transparent 34%);pointer-events:none}
+#courses .card{background:linear-gradient(145deg,#fff 45%,#fff8f0)!important;border:1px solid #f1ded4!important;border-radius:22px!important;box-shadow:0 10px 30px #681d160b!important;padding:clamp(20px,3vw,28px)!important;position:relative;overflow:hidden}#courses .card:before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:linear-gradient(180deg,#ef6b4b,#a51d20);opacity:.85}#courses .card h3{color:#8c191c!important;font-weight:800;letter-spacing:-.025em}#courses .card p{color:#62534d!important;line-height:1.7}
+#staff{background:#fffdfb!important}#staff .staff-card{background:linear-gradient(145deg,#fff,#fff8f3)!important;border-radius:22px!important;border:1px solid #f0e1d8!important;box-shadow:0 10px 28px #681d1608!important}#staff .staff-card h3{color:#82191c!important}
+#results{background:linear-gradient(135deg,#fff0e9,#fff9f4 65%,#ffe9d8)!important}#results a.btn{background:linear-gradient(110deg,#b82425,#e13e2b,#8f1318)!important;background-size:200% 100%!important;color:#fff!important;border:0!important;box-shadow:0 12px 28px #a51d202e!important}#results a.btn:hover{background-position:100% 0!important}
+#contact{background:linear-gradient(145deg,#fff0e8,#fffaf5 58%,#ffe6d3)!important}#contact .contact-box{background:linear-gradient(145deg,#fff,#fff8f3)!important;border:1px solid #efd9ce!important;border-radius:26px!important;box-shadow:0 20px 52px #661b160e!important;padding:clamp(22px,4vw,34px)!important}#contact .contact-box h3{color:#87191c!important;font-weight:850;letter-spacing:-.035em}#contact .contact-box p{color:#62534d!important;line-height:1.7}#contact .contact-box .actions{gap:14px}#contact .contact-box .actions .btn{min-height:56px;box-shadow:0 9px 22px #32170c12;font-weight:750}#contact .contact-box .actions .btn:first-child{background:linear-gradient(110deg,#12834a,#1b9d5a)!important;color:#fff!important}#contact .contact-box .actions .btn:nth-child(2){background:linear-gradient(110deg,#ffe8a0,#ffd36a)!important;color:#52200e!important}
+footer{background:linear-gradient(115deg,#310b0b,#651014 60%,#8c1b1c)!important;color:#fff!important}footer p{color:#f8e7e2!important}.float-wa{background:linear-gradient(110deg,#12834a,#1ca35d)!important;box-shadow:0 12px 30px #168b4b40!important;border:1px solid #ffffff40}
+@media(max-width:760px){#courses .card{border-radius:18px!important}#contact .contact-box{border-radius:21px!important}#contact .contact-box .actions .btn{width:100%}}
+@media(prefers-reduced-motion:reduce){.topbar,.top{animation:none!important}}
 </style>
 </head>
 
@@ -316,7 +313,7 @@ section{scroll-margin-top:80px}.section-head h2{letter-spacing:-.055em}.card,.st
 <section class="contact" id="contact"><div class="wrap"><div class="section-head"><h2>Contact & Admissions</h2><p>Get in touch to ask about courses, fees, timings and enrolment.</p></div>
 <div class="contact-grid">
 <div class="contact-box"><h3>Visit the Institute</h3><div class="contact-line"><strong>Address</strong><br>Main Branch: Near Pisavali Gate, Kalyan (East), Maharashtra, India<br><br><strong>Branch 1:</strong> Near Chetana School, back to bus stop, Kalyan (East), Maharashtra, India<br><br><strong>Branch 2:</strong> Near Chinchpada Gate, Kalyan (East), Maharashtra, India</div><div class="contact-line"><strong>Call us</strong><br><a href="tel:+918108535765">81085 35765</a><br><a href="tel:+919082947135">90829 47135</a></div><p class="small">Please call to confirm the exact location and current office hours.</p></div>
-<div class="contact-box"><h3>Quick Enquiry</h3><p>Tap below to open WhatsApp and send an admission enquiry.</p><div class="actions"><a class="btn" style="background:#168b4b;color:#fff" href="https://wa.me/918108535765?text=Hello%20Vinayak%20Educational%20Hub%2C%20I%20want%20to%20enquire%20about%20admissions." target="_blank" rel="noopener">Message on WhatsApp</a><a class="btn" style="background:#fff0c0;color:#54240d" href="tel:+919082947135">Call second number</a></div><p class="small">This button opens WhatsApp; it does not submit information to a website database.</p></div>
+<div class="contact-box"><h3>Quick Enquiry</h3><p>Tap below to open WhatsApp and send an admission enquiry.</p><div class="actions"><a class="btn" style="background:#168b4b;color:#fff" href="https://wa.me/918108535765?text=Hello%20Vinayak%20Educational%20Hub%2C%20I%20want%20to%20enquire%20about%20admissions." target="_blank" rel="noopener">Message on WhatsApp</a><a class="btn" style="background:#fff0c0;color:#54240d" href="tel:+919082947135">Call second number</a></div></div>
 </div></div></section>
 </main>
 <footer><strong>Vinayak Educational Hub</strong><p>Kalyan East, Maharashtra, India</p><p>© <span id="year"></span> Vinayak Educational Hub. All rights reserved.</p></footer>
