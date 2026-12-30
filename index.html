@@ -373,13 +373,17 @@ header .login-corner .staff-login{background:#fff;color:#81221e;border:1px solid
 @media(prefers-reduced-motion:reduce){header nav a,header .login-corner a,.float-wa,.float-instagram{transition:none!important}}
  .admin-login{display:inline-flex;align-items:center;justify-content:center;padding:10px 16px;border:1px solid #a52a22;border-radius:999px;color:#8f211a;background:#fff;font-weight:750;text-decoration:none;transition:transform .2s,box-shadow .2s}.admin-login:hover{transform:translateY(-1px);box-shadow:0 8px 20px #8f211a18}@media(max-width:560px){.admin-login{padding:8px 11px;font-size:13px}} 
 
-/* Teaching staff shuffle-and-rearrange interaction — scoped to #staff only */
-#staff .grid{display:grid;}
-#staff .staff-member,#staff .staff-lead{transition:transform .42s cubic-bezier(.2,.8,.2,1),box-shadow .28s ease;}
-#staff .staff-member{cursor:pointer;}
-#staff .staff-member:hover,#staff .staff-member:focus-visible{box-shadow:0 18px 38px rgba(81,26,16,.13),inset 0 1px 0 #fff!important;outline:none;}
-#staff .staff-member.is-shuffling{transition:transform .42s cubic-bezier(.2,.8,.2,1);}
-@media(prefers-reduced-motion:reduce){#staff .staff-member,#staff .staff-lead{transition:none!important;}}
+/* Stacked horizontal teacher-card carousel — scoped to Teaching Staff only */
+#staff .grid{display:flex;align-items:center;justify-content:center;position:relative;min-height:clamp(340px,42vw,430px);padding:24px 12px;overflow:hidden;touch-action:pan-y;isolation:isolate;}
+#staff .staff-lead,#staff .staff-member{position:absolute!important;left:50%;top:50%;width:min(78%,310px);min-height:270px;max-width:310px;margin:0!important;transform:translate(-50%,-50%);transition:transform .42s cubic-bezier(.2,.8,.2,1),opacity .35s ease,filter .35s ease;cursor:grab;user-select:none;}
+#staff .staff-lead{z-index:10;}
+#staff .staff-member{z-index:1;}
+#staff .staff-member h3,#staff .staff-lead h3{overflow-wrap:anywhere;}
+#staff .staff-member:focus-visible{outline:3px solid #d97757;outline-offset:4px;}
+#staff .grid .staff-member.is-active,#staff .grid .staff-lead.is-active{cursor:grab;}
+#staff .staff-carousel-hint{position:absolute;bottom:2px;left:0;right:0;text-align:center;font-size:.82rem;color:var(--muted,#765d55);pointer-events:none;}
+@media(max-width:600px){#staff .grid{min-height:330px;padding:18px 4px;}#staff .staff-lead,#staff .staff-member{width:min(78%,290px);min-height:250px;} }
+@media(prefers-reduced-motion:reduce){#staff .staff-lead,#staff .staff-member{transition:none!important;}}
 </style>
 </head>
 
@@ -448,36 +452,38 @@ header .login-corner .staff-login{background:#fff;color:#81221e;border:1px solid
 <script>document.getElementById("year").textContent=new Date().getFullYear();</script>
 <script>
 (function(){
-  const staffGrid=document.querySelector('#staff .grid');
-  if(!staffGrid)return;
-  let busy=false;
-  staffGrid.querySelectorAll('.staff-member').forEach(card=>{
-    card.setAttribute('tabindex','0');
-    card.setAttribute('aria-label',card.querySelector('h3')?.textContent.trim()+' — tap to shuffle staff cards');
-  });
-  function shuffleStaff(){
-    if(busy)return;
-    const cards=Array.from(staffGrid.querySelectorAll('.staff-member'));
-    if(cards.length<2)return;
-    busy=true;
-    const first=new Map(cards.map(card=>[card,card.getBoundingClientRect()]));
-    const shuffled=cards.slice();
-    for(let i=shuffled.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[shuffled[i],shuffled[j]]=[shuffled[j],shuffled[i]];}
-    if(shuffled.every((card,i)=>card===cards[i]))[shuffled[0],shuffled[1]]=[shuffled[1],shuffled[0]];
-    shuffled.forEach(card=>staffGrid.appendChild(card));
-    shuffled.forEach(card=>{
-      const last=card.getBoundingClientRect();
-      const before=first.get(card);
-      const dx=before.left-last.left,dy=before.top-last.top;
-      card.classList.add('is-shuffling');
-      card.style.transform='translate('+dx+'px,'+dy+'px)';
-      card.getBoundingClientRect();
-      card.style.transform='';
+  const grid=document.querySelector('#staff .grid');
+  if(!grid)return;
+  const cards=Array.from(grid.querySelectorAll('.staff-lead,.staff-member'));
+  if(!cards.length)return;
+  grid.setAttribute('role','region');grid.setAttribute('aria-label','Teaching staff carousel. Swipe horizontally to view each teacher.');
+  const hint=document.createElement('div');hint.className='staff-carousel-hint';hint.textContent='Swipe left or right to meet our teachers';grid.appendChild(hint);
+  let active=0,startX=0,startY=0,dragging=false;
+  const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function render(){
+    cards.forEach((card,i)=>{
+      let delta=i-active;
+      const n=cards.length;
+      if(delta>n/2)delta-=n;if(delta< -n/2)delta+=n;
+      const abs=Math.abs(delta),step=Math.sign(delta);
+      card.style.zIndex=String(100-abs);
+      card.style.opacity=abs>2?'0':String(1-abs*.12);
+      card.style.filter=abs>1?'brightness(.94)':'none';
+      card.style.pointerEvents=abs===0?'auto':'none';
+      card.style.transform='translate(calc(-50% + '+(delta*38)+'px), calc(-50% + '+(abs*8)+'px)) rotate('+(delta*3)+'deg) scale('+(1-abs*.055)+')';
+      card.classList.toggle('is-active',abs===0);
+      card.setAttribute('aria-hidden',abs===0?'false':'true');
+      card.querySelectorAll('a,button,input,select,textarea,[tabindex]').forEach(el=>{if(abs===0){if(el.dataset.staffTabindex!==undefined){el.setAttribute('tabindex',el.dataset.staffTabindex);delete el.dataset.staffTabindex;}}else{if(el.dataset.staffTabindex===undefined)el.dataset.staffTabindex=el.getAttribute('tabindex')??'';el.setAttribute('tabindex','-1');}});
     });
-    window.setTimeout(()=>{shuffled.forEach(card=>card.classList.remove('is-shuffling'));busy=false;},460);
+    grid.setAttribute('aria-label','Teaching staff carousel. Showing '+(active+1)+' of '+cards.length+': '+cards[active].querySelector('h3').textContent.trim()+'. Swipe horizontally to view others.');
   }
-  staffGrid.addEventListener('click',event=>{if(event.target.closest('.staff-member'))shuffleStaff();});
-  staffGrid.addEventListener('keydown',event=>{if((event.key==='Enter'||event.key===' ')&&event.target.closest('.staff-member')){event.preventDefault();shuffleStaff();}});
+  function move(dir){active=(active+dir+cards.length)%cards.length;render();}
+  grid.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'&&e.button!==0)return;startX=e.clientX;startY=e.clientY;dragging=true;});
+  grid.addEventListener('pointerup',e=>{if(!dragging)return;dragging=false;const dx=e.clientX-startX,dy=e.clientY-startY;if(Math.abs(dx)>35&&Math.abs(dx)>Math.abs(dy)*1.15)move(dx<0?1:-1);});
+  grid.addEventListener('pointercancel',()=>{dragging=false;});
+  grid.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();move(1);}else if(e.key==='ArrowLeft'){e.preventDefault();move(-1);}});
+  cards.forEach((card,i)=>{card.addEventListener('click',()=>{if(i!==active){active=i;render();}});card.setAttribute('tabindex','0');card.setAttribute('role','group');});
+  render();
 })();
 </script>
 
