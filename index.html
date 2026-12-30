@@ -214,6 +214,15 @@ section{padding:clamp(48px,7vw,78px) 20px}.section-head{margin-bottom:38px}.sect
 @keyframes vehAurora{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
 @keyframes vehCardShine{0%,25%{background-position:130% 0}65%,100%{background-position:-130% 0}}
 @media(prefers-reduced-motion:reduce){.hero{animation:none;background-position:50% 50%}.hero .hero-card:after{animation:none;display:none}}
+
+/* Make the student-results destination unmistakable */
+#results .section-head p{color:#655b55!important}
+#results a.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:54px;padding:15px 26px;background:linear-gradient(135deg,#b52f22,#861b14)!important;color:#fff!important;border:1px solid #a42a1e!important;border-radius:999px;font-weight:750;text-decoration:none!important;box-shadow:0 10px 24px #8f1d1228!important;letter-spacing:-.01em;transition:transform .2s ease,box-shadow .2s ease,filter .2s ease}
+#results a.btn span{font-size:1.3em;line-height:1;transition:transform .2s ease}
+#results a.btn:hover,#results a.btn:focus-visible{transform:translateY(-2px);box-shadow:0 14px 30px #8f1d1238!important;filter:brightness(1.06);outline:3px solid #b52f2240;outline-offset:3px}
+#results a.btn:active{transform:translateY(0)}
+@media(max-width:520px){#results a.btn{width:100%;max-width:360px;padding:16px 18px;font-size:1rem}}
+@media(prefers-reduced-motion:reduce){#results a.btn,#results a.btn span{transition:none!important}}
 </style>
 </head>
 
@@ -268,7 +277,7 @@ section{padding:clamp(48px,7vw,78px) 20px}.section-head{margin-bottom:38px}.sect
 <article class="card"><div class="symbol">👨‍🏫</div><h3>Rushikesh Bhanade</h3><p>Teaching Staff</p></article>
 </div></div></section>
 
-<section id="results" class="results"><div class="wrap"><div class="section-head"><h2>Student Results</h2><p>Sign in to view marks published securely for your student account.</p></div><div style="text-align:center"><a class="btn" href="login.html?role=student">Student Login to View Results</a></div></div></section>
+<section id="results" class="results"><div class="wrap"><div class="section-head"><h2>Student Results</h2><p>Sign in to view marks published securely for your student account.</p></div><div style="text-align:center"><a class="btn" href="login.html?role=student">Log In to View Student Results <span aria-hidden="true">→</span></a></div></div></section>
 
 <section class="contact" id="contact"><div class="wrap"><div class="section-head"><h2>Contact & Admissions</h2><p>Get in touch to ask about courses, fees, timings and enrolment.</p></div>
 <div class="contact-grid">
