@@ -329,6 +329,22 @@ header .login-corner .staff-login:hover{background:#fff6f1;border-color:#c98a7d}
 @media(max-width:1050px){header .nav{grid-template-columns:auto 1fr;gap:10px 18px;padding:12px 20px}header .brand{grid-column:1;grid-row:1}header .login-corner{grid-column:2;grid-row:1}header nav{grid-column:1/-1;grid-row:2;justify-content:flex-start;gap:22px;padding:0 0 2px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;-webkit-overflow-scrolling:touch}header nav::-webkit-scrollbar{display:none}header nav a{min-height:39px}}
 @media(max-width:560px){header .nav{display:flex;flex-direction:column;align-items:stretch;gap:10px;padding:11px 15px 9px}header .brand{align-self:flex-start;font-size:.9rem;gap:9px}header .brand .logo{width:43px;height:43px;flex-basis:43px}header .login-corner{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%;order:2}header .login-corner a{min-height:40px;padding:9px 8px;font-size:.81rem;border-radius:9px}header nav{order:3;display:flex;gap:7px;margin:0 -2px;padding:1px 2px 4px;scroll-snap-type:x proximity}header nav a{min-height:36px;padding:0 12px;border:1px solid #eee3dc;border-radius:999px;background:#fffaf7;font-size:.79rem;scroll-snap-align:start}header nav a:after{display:none}header nav a:hover,header nav a:focus-visible{background:#fff0e8;border-color:#e2b4a8;color:#9d241e}}
 @media(prefers-reduced-motion:reduce){header nav a,header nav a:after,header .login-corner a{transition:none!important}}
+
+/* Final navigation polish: cleaner hierarchy, compact mobile layout */
+header{background:rgba(255,255,255,.97);border-bottom:1px solid #eee4dc;box-shadow:0 5px 22px rgba(57,33,24,.055)}
+header .nav{max-width:1320px;min-height:82px;padding:12px 28px;grid-template-columns:230px minmax(0,1fr) auto;gap:22px}
+header .brand{font-size:.96rem;letter-spacing:-.035em;gap:11px}
+header .brand .logo{width:48px;height:48px;flex-basis:48px;border:0;background:#fff8f0;padding:4px}
+header nav{justify-self:center;display:flex;justify-content:center;gap:3px;padding:5px;background:#f8f5f2;border:1px solid #eee7e1;border-radius:15px;font-size:.84rem}
+header nav a{min-height:38px;padding:0 11px;border-radius:10px;color:#4c5359;font-weight:750;transition:background .18s ease,color .18s ease,transform .18s ease}
+header nav a:after{display:none}
+header nav a:hover,header nav a:focus-visible{background:#fff;color:#9e251f;box-shadow:0 2px 8px rgba(68,37,24,.07);transform:translateY(-1px)}
+header .login-corner{gap:8px}
+header .login-corner a{min-height:41px;padding:9px 13px;border-radius:11px;font-size:.81rem}
+header .login-corner .student-login{box-shadow:0 4px 10px rgba(165,36,32,.14)}
+@media(max-width:1150px){header .nav{grid-template-columns:minmax(190px,auto) 1fr;gap:10px 15px;padding:12px 20px}header nav{grid-column:1/-1;grid-row:2;justify-self:stretch;justify-content:flex-start;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding:4px;gap:3px}header nav::-webkit-scrollbar{display:none}header nav a{flex:0 0 auto;padding:0 14px}header .brand{grid-column:1;grid-row:1}header .login-corner{grid-column:2;grid-row:1}}
+@media(max-width:560px){header .nav{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px 8px;padding:10px 13px 9px}header .brand{grid-column:1;grid-row:1;gap:8px;font-size:.79rem;line-height:1.12;max-width:100%}header .brand .logo{width:40px;height:40px;flex-basis:40px;padding:3px}header .login-corner{grid-column:2;grid-row:1;display:flex;gap:6px;align-self:center}header .login-corner a{min-height:36px;padding:8px 10px;font-size:.72rem;border-radius:9px}header nav{grid-column:1/-1;grid-row:2;justify-self:stretch;display:flex;flex-wrap:nowrap;gap:5px;margin:0;padding:3px;background:transparent;border:0;border-top:1px solid #f0e7e0;border-radius:0;overflow-x:auto;scroll-snap-type:x proximity}header nav a{min-height:34px;padding:0 12px;border:1px solid #eee3dc;border-radius:999px;background:#faf7f4;font-size:.76rem;scroll-snap-align:start}header nav a:hover,header nav a:focus-visible{background:#fff0e9;border-color:#e2b4a8;box-shadow:none;transform:none}}
+@media(max-width:380px){header .nav{padding-left:10px;padding-right:10px;gap:8px 5px}header .brand{font-size:.72rem;gap:6px}header .brand .logo{width:35px;height:35px;flex-basis:35px}header .login-corner{gap:4px}header .login-corner a{font-size:.67rem;padding:7px 8px}header nav a{font-size:.72rem;padding:0 10px}}
 </style>
 </head>
 
