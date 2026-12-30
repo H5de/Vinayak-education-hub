@@ -384,6 +384,23 @@ header .login-corner .staff-login{background:#fff;color:#81221e;border:1px solid
 #staff .staff-carousel-hint{position:absolute;bottom:2px;left:0;right:0;text-align:center;font-size:.82rem;color:var(--muted,#765d55);pointer-events:none;}
 @media(max-width:600px){#staff .grid{min-height:330px;padding:18px 4px;}#staff .staff-lead,#staff .staff-member{width:min(78%,290px);min-height:250px;} }
 @media(prefers-reduced-motion:reduce){#staff .staff-lead,#staff .staff-member{transition:none!important;}}
+
+/* Gentle motion polish for the Teaching Staff carousel only */
+#staff .staff-lead,#staff .staff-member{will-change:transform,opacity;transition:transform .58s cubic-bezier(.18,.82,.25,1),opacity .38s ease,filter .38s ease,box-shadow .38s ease!important;}
+#staff .staff-lead.is-active,#staff .staff-member.is-active{box-shadow:0 28px 64px rgba(112,25,24,.22),0 0 0 1px rgba(231,185,67,.42),inset 0 1px 0 #ffffff!important;animation:staff-card-arrive .58s cubic-bezier(.18,.82,.25,1) both;}
+#staff .staff-member.is-active .staff-avatar,#staff .staff-lead.is-active .staff-avatar{animation:staff-avatar-pop .62s cubic-bezier(.2,.8,.2,1) both;}
+#staff .staff-member.is-active h3,#staff .staff-lead.is-active h3{animation:staff-name-in .42s ease both;}
+#staff .staff-member:hover:not(.is-active),#staff .staff-lead:hover:not(.is-active){box-shadow:0 22px 48px rgba(81,26,16,.15),inset 0 1px 0 #fff!important;}
+#staff .staff-carousel-hint{animation:staff-hint-breathe 2.8s ease-in-out infinite;}
+#staff .staff-avatar{transition:box-shadow .3s ease,filter .3s ease;}
+#staff .staff-member.is-active .staff-avatar{box-shadow:inset 0 0 0 1px #fff9,0 10px 26px rgba(142,42,27,.2),0 0 0 5px rgba(231,185,67,.13);}
+@keyframes staff-card-arrive{0%{filter:brightness(1.06)}55%{filter:brightness(1.025)}100%{filter:brightness(1)}}
+@keyframes staff-avatar-pop{0%{transform:scale(.82) rotate(-5deg)}65%{transform:scale(1.07) rotate(2deg)}100%{transform:scale(1) rotate(0)}}
+@keyframes staff-name-in{from{opacity:.45;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+@keyframes staff-hint-breathe{0%,100%{opacity:.72}50%{opacity:1}}
+@media(hover:hover){#staff .staff-member:hover .staff-avatar,#staff .staff-lead:hover .staff-avatar{filter:saturate(1.12);box-shadow:inset 0 0 0 1px #fff9,0 12px 25px rgba(142,42,27,.18)}}
+@media(prefers-reduced-motion:reduce){#staff .staff-lead,#staff .staff-member{transition:none!important;animation:none!important;will-change:auto}#staff .staff-member.is-active .staff-avatar,#staff .staff-lead.is-active .staff-avatar,#staff .staff-member.is-active h3,#staff .staff-lead.is-active h3,#staff .staff-carousel-hint{animation:none!important}}
+
 </style>
 </head>
 
