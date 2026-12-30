@@ -403,6 +403,16 @@ header .login-corner .staff-login{background:#fff;color:#81221e;border:1px solid
 
 
 #staff .staff-role-note{margin-top:8px!important;font-size:.88rem;font-weight:700;color:#9d201b!important;letter-spacing:.01em;}
+
+/* Modern welcome marquee polish — scoped to the top welcome ticker */
+.welcome-marquee{position:relative;isolation:isolate;background:linear-gradient(105deg,#5f1013 0%,#9d201b 30%,#d43d2c 58%,#8d1719 100%)!important;background-size:220% 100%;color:#fffaf1!important;border:0!important;border-block:1px solid #f3c86b!important;padding:10px 0!important;box-shadow:0 5px 18px #76151220,inset 0 1px 0 #ffffff30;}
+.welcome-marquee:before{content:"";position:absolute;inset:0 0 auto;height:1px;background:linear-gradient(90deg,transparent,#fff6d8b8,transparent);pointer-events:none;}
+.welcome-marquee-track{align-items:center;animation:vehMarquee 28s linear infinite!important;will-change:transform;}
+.welcome-marquee span{display:block;white-space:nowrap;padding:0 2.4rem;font-size:.86rem;font-weight:800;letter-spacing:.11em;text-shadow:0 1px 10px #31070855;}
+.welcome-marquee span:after{content:"✦";display:inline-block;margin-left:2.4rem;color:#ffd875;text-shadow:0 0 12px #ffd87565;}
+.welcome-marquee:hover .welcome-marquee-track{animation-play-state:paused!important;}
+@media(max-width:520px){.welcome-marquee{padding:9px 0!important}.welcome-marquee span{font-size:.72rem;letter-spacing:.075em;padding-inline:1.4rem}.welcome-marquee span:after{margin-left:1.4rem}}
+@media(prefers-reduced-motion:reduce){.welcome-marquee-track{animation:none!important;transform:none!important}.welcome-marquee span:nth-child(2){display:none}}
 </style>
 </head>
 
