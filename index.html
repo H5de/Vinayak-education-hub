@@ -241,6 +241,22 @@ html[data-theme="dark"] .symbol,html[data-theme="dark"] .pill,html[data-theme="d
 html[data-theme="dark"] table,html[data-theme="dark"] th,html[data-theme="dark"] td{color:#f5eee8!important;border-color:#40373c!important}html[data-theme="dark"] th{background:#30272c!important}
 @media(max-width:760px){.theme-toggle{min-height:40px;padding:8px 11px}.nav .theme-toggle{font-size:12px}}
 @media(prefers-reduced-motion:reduce){.theme-toggle{transition:none!important}}
+
+/* Cinematic light-only theme: vivid crimson, warm white, editorial motion */
+html{color-scheme:light;scroll-behavior:smooth}body{background:#fffdfb;color:#241d1b}
+header{background:rgba(255,253,251,.91)!important;backdrop-filter:blur(18px);border-bottom:1px solid #f0e5df;box-shadow:0 6px 28px #42100c08}
+.brand{letter-spacing:-.04em}.logo{border:2px solid #efc4b5;box-shadow:0 5px 22px #a8201a16}
+.welcome-marquee{background:#fff0eb!important;color:#8f2019!important;border-block:1px solid #f5d4ca;overflow:hidden}
+.welcome-marquee-track{animation:vehMarquee 28s linear infinite;will-change:transform}
+.hero{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(118deg,#4a0c0c 0%,#991b1b 38%,#d83a26 68%,#7f1515 100%)!important;background-size:220% 220%!important;animation:vehCinemaGlow 20s ease-in-out infinite;color:#fff!important}
+.hero:before{content:"";position:absolute;z-index:-1;width:min(70vw,680px);aspect-ratio:1;border:1px solid #ffffff22;border-radius:50%;right:-18%;top:-38%;box-shadow:0 0 0 34px #ffffff08,0 0 0 82px #ffffff05,0 0 0 140px #ffffff03;pointer-events:none}
+.hero:after{content:"";position:absolute;z-index:-1;inset:0;pointer-events:none;background:linear-gradient(112deg,transparent 18%,#ffffff0c 44%,transparent 68%);background-size:220% 100%;animation:vehLightSweep 12s ease-in-out infinite}
+.hero h1{color:#fff!important;letter-spacing:-.065em;text-shadow:0 3px 26px #25070725}.hero p{color:#fff7f3!important}.hero .hero-card{background:#fffdf9!important;color:#34221f!important;border:1px solid #ffffffa8!important;box-shadow:0 22px 65px #31060645!important}.hero .hero-card h2{color:#8f2019!important}.hero .hero-card p,.hero .hero-card li{color:#5e514c!important}
+.btn-gold{background:linear-gradient(120deg,#fff0b2,#ffd15b,#ffe39a)!important;color:#41160f!important;box-shadow:0 10px 28px #2607072a!important}.btn-outline{color:#fff!important;border-color:#ffffffb8!important;background:#ffffff0c!important}
+section{scroll-margin-top:80px}.section-head h2{letter-spacing:-.055em}.card,.staff-card,.result-card{border:1px solid #f0e5df!important;box-shadow:0 10px 34px #35110b08!important;transition:transform .28s ease,box-shadow .28s ease,border-color .28s ease!important}.card:hover,.staff-card:hover,.result-card:hover{transform:translateY(-5px);border-color:#e8b6a8!important;box-shadow:0 22px 48px #6e160e12!important}.symbol{box-shadow:inset 0 0 0 1px #f4ddc8}.about{background:linear-gradient(180deg,#fff7f3,#fffdfb)!important}.contact{background:linear-gradient(120deg,#fff1eb,#fffaf4)!important}.contact-box,.about-panel,.lookup{border-color:#f0ddd4;box-shadow:0 16px 42px #43140b0a}.lookup button{background:#a51e1b;color:#fff}.float-wa{box-shadow:0 12px 30px #168b4b35}
+@keyframes vehCinemaGlow{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}@keyframes vehLightSweep{0%,24%{background-position:140% 0}68%,100%{background-position:-140% 0}}@keyframes vehMarquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media(max-width:760px){.hero{background-size:260% 260%!important}.hero:before{width:100vw;right:-40%;top:-20%}.card:hover,.staff-card:hover,.result-card:hover{transform:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hero,.hero:after,.welcome-marquee-track{animation:none!important}.card,.staff-card,.result-card{transition:none!important}}
 </style>
 </head>
 
@@ -254,7 +270,7 @@ html[data-theme="dark"] table,html[data-theme="dark"] th,html[data-theme="dark"]
 
 <header><div class="nav">
 <a class="brand" href="#home"><img class="logo" src="logo.webp" alt="Vinayak Educational Hub logo"><span>VINAYAK<br>EDUCATIONAL HUB</span></a>
-<nav aria-label="Main navigation"><a href="#about">About</a><a href="#courses">Courses</a><a href="#staff">Teaching Staff</a><a href="#results">Results</a><a href="result.html">Check Result</a><a href="#contact">Contact</a></nav><button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false"><span class="theme-icon" aria-hidden="true">🌙</span><span>Dark mode</span></button>
+<nav aria-label="Main navigation"><a href="#about">About</a><a href="#courses">Courses</a><a href="#staff">Teaching Staff</a><a href="#results">Results</a><a href="result.html">Check Result</a><a href="#contact">Contact</a></nav>
 <div class="login-corner" aria-label="Login options"><a class="student-login" href="login.html?role=student">Student Login</a><a class="staff-login" href="login.html?role=staff">Staff Login</a></div>
 </div></header>
 <main>
@@ -306,14 +322,5 @@ html[data-theme="dark"] table,html[data-theme="dark"] th,html[data-theme="dark"]
 <footer><strong>Vinayak Educational Hub</strong><p>Kalyan East, Maharashtra, India</p><p>© <span id="year"></span> Vinayak Educational Hub. All rights reserved.</p></footer>
 <a class="float-wa" href="https://wa.me/918108535765?text=Hello%20Vinayak%20Educational%20Hub%2C%20I%20want%20to%20know%20about%20admissions." target="_blank" rel="noopener" aria-label="Chat on WhatsApp">WhatsApp ↗</a>
 <script>document.getElementById("year").textContent=new Date().getFullYear();</script>
-<script>
-(function(){
-  var key='veh-theme-preference';
-  function preferred(){try{var saved=localStorage.getItem(key);if(saved==='light'||saved==='dark')return saved;}catch(e){}return window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}
-  function apply(theme){document.documentElement.setAttribute('data-theme',theme);var btn=document.querySelectorAll('[data-theme-toggle]');btn.forEach(function(b){var dark=theme==='dark';b.setAttribute('aria-pressed',String(dark));b.setAttribute('aria-label',dark?'Switch to light mode':'Switch to dark mode');b.innerHTML='<span class="theme-icon" aria-hidden="true">'+(dark?'☀️':'🌙')+'</span><span>'+(dark?'Light mode':'Dark mode')+'</span>';});}
-  apply(preferred());
-  document.addEventListener('click',function(e){var b=e.target.closest('[data-theme-toggle]');if(!b)return;var next=document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark';try{localStorage.setItem(key,next);}catch(e){}apply(next);});
-  if(window.matchMedia){var mq=window.matchMedia('(prefers-color-scheme: dark)');var sync=function(){try{if(!localStorage.getItem(key))apply(mq.matches?'dark':'light');}catch(e){apply(mq.matches?'dark':'light');}};if(mq.addEventListener)mq.addEventListener('change',sync);}
-})();
-</script>
+
 </body></html>
