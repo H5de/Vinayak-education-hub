@@ -28,7 +28,7 @@ let session=null;
 let studentProfiles=[];
 async function loadStudents(){
 const {data,error}=await window.vehSupabase.from('profiles').select('id,full_name,role,standard,medium,stream').eq('role','student').order('full_name',{ascending:true});
-if(error){console.error('Load students failed:',error);document.getElementById('resultMsg').textContent='Could not load student list: '+error.message;return}
+if(error){console.error('Load students failed:',error);const msg=document.getElementById('resultMsg');if(msg)msg.textContent='Could not load student list: '+error.message;studentProfiles=[];return}
 studentProfiles=data||[];
 const options='<option value="">Select a student</option>'+studentProfiles.map(p=>'<option value="'+esc(p.id)+'">'+esc(p.full_name||'Unnamed student')+'</option>').join('');
 const resultStudentEl=document.getElementById('resultStudent');if(resultStudentEl)resultStudentEl.innerHTML=options;const attStudentEl=document.getElementById('attStudent');if(attStudentEl)attStudentEl.innerHTML=options;const marksStudentEl=document.getElementById('marksStudent');if(marksStudentEl)filterMarksStudents();
