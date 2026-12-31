@@ -1,0 +1,6 @@
+{
+  "appId": "com.vinayak.educationhub",
+  "appName": "Vinayak Educational Hub",
+  "webDir": "www",
+  "bundledWebRuntime": false
+}
