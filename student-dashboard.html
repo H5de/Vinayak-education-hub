@@ -45,7 +45,7 @@ document.getElementById('resultList').innerHTML=resultHtml;document.getElementBy
 let uid=session&&session.id;
 if(uid){
 try{
-const rr=await window.vehSupabase.from('results').select('exam_name,standard,academic_year,marks_obtained,total_marks,created_at').eq('student_id',uid).eq('published',true).eq('exam_name','10th Prelim Exam').eq('standard','10th SSC').order('created_at',{ascending:false});
+const rr=await window.vehSupabase.from('results').select('exam_name,standard,academic_year,marks_obtained,total_marks,created_at').eq('student_id',uid).eq('published',true).order('created_at',{ascending:false});
 if(rr.error)throw rr.error;
 const rs=rr.data||[];
 resultHtml=rs.length?'<div class="scroll"><table><thead><tr><th>Exam</th><th>Class</th><th>Marks</th><th>Academic year</th></tr></thead><tbody>'+rs.map(r=>'<tr><td>'+esc(r.exam_name||'—')+'</td><td>'+esc(r.standard||'—')+'</td><td>'+esc(r.marks_obtained)+' / '+esc(r.total_marks)+'</td><td>'+esc(r.academic_year||'—')+'</td></tr>').join('')+'</tbody></table></div>':'<p class="muted">No published marks are available for your account yet.</p>';
