@@ -26,6 +26,54 @@ html[data-theme="dark"] table,html[data-theme="dark"] th,html[data-theme="dark"]
 
 /* Cinematic light-only student portal */
 html{color-scheme:light}body{background:radial-gradient(ellipse at 95% 0%,#ffead7 0,transparent 26%),#fbf8f5!important;color:#2a211e!important}.top{background:linear-gradient(100deg,#410d0d,#a61e1b,#d33b28,#791313)!important;background-size:220% 100%;animation:vehCinemaGlow 18s ease-in-out infinite;color:#fff!important}header{background:rgba(255,253,251,.94)!important;backdrop-filter:blur(18px);border-color:#f0e1d9!important;box-shadow:0 6px 28px #42100c08}.welcome{background:linear-gradient(115deg,#fff,#fff5ef)!important;border-top:4px solid #bd2c22!important}.welcome h1{color:#8f2019!important}.panel,.stat,aside{background:#fffdfb!important;border-color:#efe2da!important;box-shadow:0 12px 32px #35110b08!important}.navbtn.active,.navbtn:hover{background:#fff0e9!important;color:#8f2019!important}.primary{background:linear-gradient(120deg,#b72a22,#841515)!important;box-shadow:0 9px 22px #8f1d1227!important}input,select,textarea{background:#fff!important;color:#2a211e!important;border-color:#e4d5cc!important}th{background:#fff0e9!important;color:#6e1a15!important}footer{background:transparent!important;color:#82736c!important}.theme-toggle{display:none!important}@keyframes vehCinemaGlow{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}@media(prefers-reduced-motion:reduce){.top{animation:none!important}}@media print{body *{visibility:hidden!important}#results,#results *{visibility:visible!important}#results{display:block!important;position:absolute;left:0;top:0;width:100%;padding:0;margin:0}#results .panel{box-shadow:none!important;border:0!important;padding:0!important}#results button,#results>div>p{display:none!important}#results .scroll{overflow:visible!important}#results table{width:100%;font-size:11pt}#results th,#results td{padding:8px;border:1px solid #aaa!important}body{background:#fff!important;color:#000!important}}
+
+/* Final responsive safety layer for student/staff/admin portals */
+html{width:100%;max-width:100%;overflow-x:clip}
+body{width:100%;max-width:100%;overflow-x:clip}
+.layout{width:100%;max-width:1100px;min-width:0}
+.layout>*,main,aside,.panel,.welcome,.stat,.field,.grid2,.marks-grid,.marks-manager,.staff-marks-panel{min-width:0}
+img,svg,video,canvas{max-width:100%;height:auto}
+input,select,textarea,button{max-width:100%;min-width:0}
+button,.btn{white-space:normal;overflow-wrap:anywhere;touch-action:manipulation}
+.scroll{width:100%;max-width:100%;overflow-x:auto;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
+table{min-width:560px}
+th,td{overflow-wrap:anywhere}
+.att-student,.att-filters,.att-summary,.marks-grid,.marks-manager .grid2{min-width:0}
+.att-student>*{min-width:0}
+@media(max-width:760px){
+  .layout{grid-template-columns:minmax(0,1fr);gap:13px;margin:14px auto 22px;padding-left:12px;padding-right:12px}
+  .head{width:100%;max-width:100%;flex-wrap:wrap;align-items:center;padding:10px 13px}
+  .brand{min-width:0;max-width:100%;overflow-wrap:anywhere}
+  .head>*,.welcome>*,.panel>*{min-width:0;max-width:100%}
+  aside{display:flex;flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;gap:5px;max-width:100%}
+  .navbtn{flex:0 0 auto;width:auto;white-space:nowrap;min-height:42px}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+  .stats .stat:last-child{grid-column:1/-1}
+  .grid2,.marks-grid,.marks-manager .grid2{grid-template-columns:minmax(0,1fr)}
+  .att-heading{flex-wrap:wrap}
+  .att-filters{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;padding:12px}
+  .att-filters .field{min-width:0}
+  .att-load{width:100%;white-space:normal}
+  .att-student{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:9px;padding:11px}
+  .att-student-name{grid-column:1/-1;overflow-wrap:anywhere}
+  .att-student .att-status-wrap,.att-student .att-reason-wrap{min-width:0}
+  .att-actions{justify-content:stretch}
+  .att-actions button,.att-actions .btn{flex:1 1 140px}
+  .welcome,.panel{padding:clamp(14px,4vw,19px)}
+  .panel h2{overflow-wrap:anywhere}
+}
+@media(max-width:430px){
+  .layout{padding-left:10px;padding-right:10px}
+  .stats{grid-template-columns:minmax(0,1fr)}
+  .stats .stat:last-child{grid-column:auto}
+  .att-filters,.att-student{grid-template-columns:minmax(0,1fr)}
+  .att-student-name,.att-student .att-status-wrap,.att-student .att-reason-wrap{grid-column:auto}
+  .att-load{grid-column:auto;grid-row:auto}
+  .att-actions button,.att-actions .btn{flex-basis:100%}
+  .top{padding-left:12px;padding-right:12px;overflow-wrap:anywhere}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
 </style></head><body><div class="top">VINAYAK EDUCATIONAL HUB &nbsp; | &nbsp; KALYAN EAST</div><header><div class="head"><div class="brand"><img src="logo.webp" alt="Vinayak Educational Hub logo"><div>VINAYAK EDUCATIONAL HUB<small>Your learning space</small></div></div><div style="display:flex;align-items:center;justify-content:flex-end;gap:8px;flex-wrap:wrap"><span id="userLabel" class="muted"></span> <button onclick="logout()">Log out</button></div></div></header><div class="layout"><aside><button class="navbtn active" onclick="showSection('overview',this)">Overview</button><button class="navbtn " onclick="showSection('profile',this)">My Profile</button><button class="navbtn " onclick="showSection('results',this)">Results / Marks</button><button class="navbtn " onclick="showSection('notices',this)">Notices</button><button class="navbtn " onclick="showSection('attendance',this)">Attendance</button><button class="navbtn " onclick="showSection('materials',this)">Study Materials</button></aside><main>
 <section id="overview" class="section"><div class="welcome"><span class="pill">ACADEMIC PORTAL</span><h1>Welcome to your student portal</h1><div class="muted">A clear place for academic updates, results and learning resources.</div></div><div class="stats"><div class="stat"><span class="muted">Role</span><strong>Student</strong><small>Portal access</small></div><div class="stat"><span class="muted">Notices</span><strong id="noticeCount">0</strong><small>Posted updates</small></div><div class="stat"><span class="muted">Academic year</span><strong>2026-27</strong><small>Institute records</small></div></div><div class="panel"><h2>Academic snapshot</h2><div class="stats" style="margin-bottom:0"><div class="stat"><span class="muted">Attendance</span><strong id="snapshotAttendance">—</strong><small>Based on recorded attendance</small></div><div class="stat"><span class="muted">Average marks</span><strong id="snapshotAverage">—</strong><small>Published results only</small></div><div class="stat"><span class="muted">Published exams</span><strong id="snapshotExams">0</strong><small>Available results</small></div></div></div><div class="panel"><h2>Latest notices</h2><div id="overviewNotices" class="muted">No notices have been added yet.</div></div></section>
 <section id="profile" class="section hidden"><div class="panel"><h2>My Profile</h2><p class="muted">Your details are saved to this account and will appear again when you sign in.</p><form id="profileForm"><div class="field"><label for="profileName">Full name</label><input id="profileName" type="text" maxlength="100" autocomplete="name" required></div><div class="field"><label for="profileEmail">Email ID</label><input id="profileEmail" type="email" readonly></div><div class="field"><label for="profilePhone">Phone number</label><input id="profilePhone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="Enter your phone number" required></div><button class="primary" id="saveProfileBtn" type="submit">Save profile</button><p class="status" id="profileStatus" role="status" aria-live="polite"></p></form></div></section>
