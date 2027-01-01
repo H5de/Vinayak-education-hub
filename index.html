@@ -513,6 +513,37 @@ header .login-corner .staff-login{background:#fff;color:#81221e;border:1px solid
 .login-menu-toggle .login-button-icon{display:block;flex:0 0 20px;width:20px;height:20px;}
 @media(max-width:600px){header .login-menu-toggle .login-button-icon{width:19px;height:19px;flex-basis:19px;}}
 
+
+/* Final responsive safety layer: preserve desktop design, adapt cleanly to phones/tablets */
+*,*::before,*::after{box-sizing:border-box}
+html{max-width:100%;overflow-x:clip;scroll-padding-top:12px}
+body{max-width:100%;overflow-x:clip}
+img,svg,video,canvas,iframe{max-width:100%}
+input,select,textarea,button{max-width:100%;min-width:0}
+.wrap,section,main,.hero-inner,.about-grid,.contact-grid,.grid,.card,.contact-box,.about-panel{min-width:0}
+@media(max-width:760px){
+  section{scroll-margin-top:12px}
+  .nav{width:100%;max-width:100%;box-sizing:border-box}
+  .hero-inner{grid-template-columns:minmax(0,1fr)!important;width:100%;gap:22px!important}
+  .hero-copy,.hero-card{min-width:0;width:100%;max-width:100%}
+  .hero h1{font-size:clamp(1.9rem,8vw,2.6rem);overflow-wrap:anywhere}
+  .wrap{padding-left:16px!important;padding-right:16px!important}
+  .about-grid,.contact-grid{grid-template-columns:minmax(0,1fr)!important}
+  .grid{grid-template-columns:minmax(0,1fr)!important}
+  .actions{display:flex;flex-wrap:wrap;min-width:0}
+  .actions>*{min-width:0;max-width:100%}
+  .contact-box,.about-panel,.card,.result-card,.staff-card{min-width:0;overflow-wrap:anywhere}
+  header nav{max-width:100%;min-width:0;box-sizing:border-box;scrollbar-width:thin}
+  header nav a{flex-shrink:0}
+  .float-wa,.float-instagram{max-width:calc(100vw - 24px)}
+}
+@media(max-width:380px){
+  .wrap{padding-left:12px!important;padding-right:12px!important}
+  .hero h1{font-size:1.85rem}
+  .welcome-marquee span{letter-spacing:.03em}
+  header .brand span{overflow-wrap:anywhere}
+}
+
 </style>
 </head>
 
