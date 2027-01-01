@@ -6,6 +6,54 @@
 
 .marks-manager{margin-top:22px;border:1px solid #ead6b5;background:linear-gradient(145deg,#fffdf8,#fff8e9)}.marks-manager h2{margin-top:12px}.marks-manager .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.marks-manager .field{min-width:0}.marks-manager input,.marks-manager select{width:100%;min-width:0;box-sizing:border-box}@media(max-width:620px){.marks-manager .grid2{grid-template-columns:minmax(0,1fr);gap:8px}.marks-manager{padding:18px!important}}
 
+
+/* Final responsive safety layer for student/staff/admin portals */
+html{width:100%;max-width:100%;overflow-x:clip}
+body{width:100%;max-width:100%;overflow-x:clip}
+.layout{width:100%;max-width:1100px;min-width:0}
+.layout>*,main,aside,.panel,.welcome,.stat,.field,.grid2,.marks-grid,.marks-manager,.staff-marks-panel{min-width:0}
+img,svg,video,canvas{max-width:100%;height:auto}
+input,select,textarea,button{max-width:100%;min-width:0}
+button,.btn{white-space:normal;overflow-wrap:anywhere;touch-action:manipulation}
+.scroll{width:100%;max-width:100%;overflow-x:auto;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
+table{min-width:560px}
+th,td{overflow-wrap:anywhere}
+.att-student,.att-filters,.att-summary,.marks-grid,.marks-manager .grid2{min-width:0}
+.att-student>*{min-width:0}
+@media(max-width:760px){
+  .layout{grid-template-columns:minmax(0,1fr);gap:13px;margin:14px auto 22px;padding-left:12px;padding-right:12px}
+  .head{width:100%;max-width:100%;flex-wrap:wrap;align-items:center;padding:10px 13px}
+  .brand{min-width:0;max-width:100%;overflow-wrap:anywhere}
+  .head>*,.welcome>*,.panel>*{min-width:0;max-width:100%}
+  aside{display:flex;flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;gap:5px;max-width:100%}
+  .navbtn{flex:0 0 auto;width:auto;white-space:nowrap;min-height:42px}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+  .stats .stat:last-child{grid-column:1/-1}
+  .grid2,.marks-grid,.marks-manager .grid2{grid-template-columns:minmax(0,1fr)}
+  .att-heading{flex-wrap:wrap}
+  .att-filters{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;padding:12px}
+  .att-filters .field{min-width:0}
+  .att-load{width:100%;white-space:normal}
+  .att-student{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:9px;padding:11px}
+  .att-student-name{grid-column:1/-1;overflow-wrap:anywhere}
+  .att-student .att-status-wrap,.att-student .att-reason-wrap{min-width:0}
+  .att-actions{justify-content:stretch}
+  .att-actions button,.att-actions .btn{flex:1 1 140px}
+  .welcome,.panel{padding:clamp(14px,4vw,19px)}
+  .panel h2{overflow-wrap:anywhere}
+}
+@media(max-width:430px){
+  .layout{padding-left:10px;padding-right:10px}
+  .stats{grid-template-columns:minmax(0,1fr)}
+  .stats .stat:last-child{grid-column:auto}
+  .att-filters,.att-student{grid-template-columns:minmax(0,1fr)}
+  .att-student-name,.att-student .att-status-wrap,.att-student .att-reason-wrap{grid-column:auto}
+  .att-load{grid-column:auto;grid-row:auto}
+  .att-actions button,.att-actions .btn{flex-basis:100%}
+  .top{padding-left:12px;padding-right:12px;overflow-wrap:anywhere}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
 </style></head><body><div class="top">VINAYAK EDUCATIONAL HUB &nbsp; • &nbsp; KALYAN EAST</div><header><div class="head"><div class="brand"><img src="logo.webp" alt="Vinayak Educational Hub logo"><div>VINAYAK EDUCATIONAL HUB<small>Academic administration</small></div></div><div><span id="userLabel" class="muted"></span> <button onclick="logout()">Log out</button></div></div></header><div class="layout"><aside><button class="navbtn active" onclick="showSection('overview',this)">Overview</button><button class="navbtn " onclick="showSection('profile',this)">Profile</button><button class="navbtn " onclick="showSection('results',this)">Results / Marks</button><button class="navbtn " onclick="showSection('notices',this)">Notices</button><button class="navbtn " onclick="showSection('attendance',this)">Attendance</button><button class="navbtn " onclick="showSection('materials',this)">Study Materials</button><button class="navbtn " onclick="showSection('manage',this)">Manage Students & Results</button><a class="navbtn" style="text-decoration:none" href="audit-capa.html">Audit &amp; CAPA ↗</a></aside><main>
 <section id="overview" class="section"><div class="welcome"><span class="pill">ADMINISTRATOR ACCESS</span><h1>Administrator control centre</h1><div class="muted">A clear place for academic updates, results and learning resources.</div></div><div class="stats"><div class="stat"><span class="muted">Role</span><strong>Administrator</strong><small>Portal access</small></div><div class="stat"><span class="muted">Notices</span><strong id="noticeCount">0</strong><small>Posted updates</small></div><div class="stat"><span class="muted">Academic year</span><strong>2026–27</strong><small>Institute records</small></div></div><div class="panel"><h2>Latest notices</h2><div id="overviewNotices" class="muted">No notices have been added yet.</div></div></section>
 <section id="profile" class="section hidden"><div class="panel"><h2>Staff Profile</h2><p class="muted">Your authenticated administrator account.</p><div class="field"><label>Name</label><input id="profileName" readonly></div><div class="field"><label>Email</label><input id="profileEmail" readonly></div></div></section>
